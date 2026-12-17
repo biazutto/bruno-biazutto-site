@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Como atualizar o seu site · Reobote</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap">
+<style>
+:root{
+  --bg:#000; --ink:#F4F4F4; --muted:#B4B4B4; --gold:#C08A4B; --gold2:#E3B988;
+  --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.1); --line:rgba(227,185,136,.22);
+  --font-display:"Clash Display","Segoe UI",system-ui,sans-serif;
+  --font-body:"Satoshi","Segoe UI",system-ui,sans-serif;
+  --card-w:min(88vw,440px);
+  color-scheme:dark;
+}
+@media (min-width:900px){:root{--card-w:min(1180px,calc(100vw - 180px))}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body)}
+body::before,body::after{content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none}
+body::before{width:60vmax;height:60vmax;left:-20vmax;top:-22vmax;background:radial-gradient(circle,rgba(192,138,75,.38),transparent 65%)}
+body::after{width:55vmax;height:55vmax;right:-20vmax;bottom:-20vmax;background:radial-gradient(circle,rgba(227,185,136,.24),transparent 65%)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.01em;font-weight:600}
+p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+
+.deck{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.track{position:relative;flex:1;min-height:0;display:flex;align-items:center;gap:clamp(12px,2vw,28px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-inline:calc(50% - var(--card-w)/2);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track[data-drag="1"]{scroll-snap-type:none;cursor:grabbing;user-select:none}
+
+/* CARTÃO DE VIDRO */
+.card{flex:0 0 var(--card-w);height:min(100%,780px);scroll-snap-align:center;position:relative;overflow:hidden;border-radius:28px;
+  background:#0A0A0A;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);
+  will-change:transform,filter;transform-origin:center}
+.card .inner{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:28px 24px 30px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+@media (min-width:900px){.card .inner{padding:36px 40px 38px;gap:18px}}
+/* Desktop: só as setas passam os slides (sem arrastar, sem gesto de rolagem, sem clicar no vizinho) */
+@media (min-width:900px) and (pointer:fine){.track{overflow-x:hidden;cursor:default}.card .veil{pointer-events:none}}
+.h-d{display:none}
+@media (min-width:900px) and (pointer:fine){.h-m{display:none}.h-d{display:inline}}
+.card .inner>*{flex-shrink:0}
+.card .veil{position:absolute;inset:0;z-index:5;cursor:pointer}
+.card[data-on="1"] .veil{pointer-events:none}
+
+.eyebrow{font:700 12px var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:10px}
+.eyebrow b{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 8px;border-radius:99px;background:var(--gold);color:#000;letter-spacing:.06em;font-weight:700}
+h1{font-size:clamp(36px,9.5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,7.2vw,38px)}
+.lead{color:var(--muted);font-size:17px}
+.lead b{color:var(--ink);font-weight:700}
+
+/* PASSOS */
+.flow{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+.flow li{counter-increment:s;position:relative;padding:14px 16px 14px 64px;border-radius:18px;background:var(--glass);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.flow li::before{content:counter(s,decimal-leading-zero);position:absolute;left:16px;top:12px;font:600 26px/1 var(--font-display);color:var(--gold2)}
+.flow h3{font-family:var(--font-body);font-weight:700;letter-spacing:0;font-size:18px;margin-bottom:2px}
+.flow p{color:var(--muted);font-size:15px}
+.flow code,.lead code,.note code{font:500 .9em ui-monospace,Consolas,monospace;background:rgba(0,0,0,.4);color:var(--gold2);padding:1px 6px;border-radius:6px}
+
+.split{display:grid;gap:16px}
+.col{display:grid;gap:14px;align-content:start;min-width:0}
+.shot{margin:0;border-radius:18px;overflow:hidden;border:1px dashed rgba(227,185,136,.45);background:rgba(255,255,255,.04);min-height:120px;display:grid;place-items:center;text-align:center}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot .ph{display:grid;gap:6px;justify-items:center;padding:16px;color:var(--muted)}
+.shot .ph svg{width:30px;height:30px;color:var(--gold2)}
+.shot .ph b{font:600 15px var(--font-display);color:var(--ink)}
+.shot .ph small{font-size:12px}
+@media (min-width:900px){.split{grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}.shot{min-height:0;aspect-ratio:4/5;position:sticky;top:0}}
+@media (max-width:899px){.shot{height:96px}.shot .ph{gap:2px;padding:8px}.shot .ph svg{width:24px;height:24px}}
+/* PROMPT COPIÁVEL */
+.prompt{border-radius:18px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.prompt .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.prompt .top span{font:700 11px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.copy{appearance:none;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font:700 13px var(--font-body);min-height:36px;padding:0 14px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.copy:hover{background:rgba(227,185,136,.22)}
+.copy[data-ok="1"]{background:var(--gold);color:#000;border-color:var(--gold)}
+.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:500 14px/1.65 ui-monospace,Consolas,monospace;color:var(--ink)}
+.prompt pre i{font-style:normal;color:var(--gold2)}
+.note{border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--ink);font-size:15px}
+.note b{color:var(--gold2)}
+.mini{font-size:13px;color:var(--muted)}
+
+/* CAPA */
+.cover .inner{overflow:hidden;padding:0}
+.cover .bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.94),rgba(10,10,10,.7) 45%,rgba(10,10,10,.96)),url(img/hero.jpg) center/cover;filter:saturate(.45)}
+.cover .copy-box{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px 24px}
+@media (min-width:900px){.cover .copy-box{padding:40px}}
+.cover .txt{display:grid;gap:14px}
+.hint{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.chat{display:grid;gap:10px;max-width:420px}
+.bub{padding:12px 16px;border-radius:18px;font-size:14.5px;line-height:1.4;background:var(--glass2);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.bub.me{justify-self:end;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);border-bottom-right-radius:6px}
+.bub.ai{justify-self:start;border-bottom-left-radius:6px}
+.bub small{display:block;font:700 10px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:2px}
+
+/* BOTÃO DOURADO */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.cta{isolation:isolate;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;min-height:56px;padding:0 34px;border-radius:99px;border:1px solid transparent;color:#000;font:700 17px var(--font-body);
+  background:linear-gradient(135deg,var(--gold2),var(--gold)) padding-box,conic-gradient(from var(--a),transparent 70%,#fff 85%,transparent) border-box;animation:spin 3s linear infinite;box-shadow:0 10px 30px -10px rgba(192,138,75,.7)}
+@keyframes spin{to{--a:360deg}}
+.fim{display:grid;gap:14px;justify-items:start;margin-top:6px}
+.closing .inner{justify-content:center}
+.closing h2{font-size:clamp(34px,9vw,52px)}
+
+@media (max-height:860px){.card .inner{gap:12px;padding-top:24px;padding-bottom:24px}.flow{gap:8px}.flow li{padding:10px 14px 10px 58px}.flow li::before{top:9px;left:14px;font-size:22px}.flow p{font-size:14px}.prompt pre{font-size:13px;padding:10px 14px;line-height:1.55}h2{font-size:clamp(26px,6vw,34px)}}
+@media (max-width:480px){.card .inner{padding:20px 18px 22px;gap:10px}.flow li{padding:9px 12px 9px 52px}.flow li::before{left:12px;top:8px;font-size:20px}.flow h3{font-size:16px}.flow p{font-size:13.5px;line-height:1.4}.prompt .top{padding:5px 6px 5px 14px}.prompt pre{font-size:12.5px;padding:9px 12px}.note{font-size:14px;padding:11px 14px}}
+@media (min-width:900px) and (max-height:760px){.card .inner{padding:20px 32px 20px;gap:8px}.col{gap:10px}.flow{gap:6px}.flow li{padding:8px 14px 8px 54px}.flow li::before{top:7px}.prompt pre{font-size:12.5px;line-height:1.5;padding:8px 14px}h2{font-size:28px}.eyebrow{font-size:11px}}
+/* BASE */
+.meta{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 max(16px,env(safe-area-inset-left,0px));max-width:920px;width:100%;margin:0 auto}
+.cap{min-width:0;display:grid;gap:4px;overflow:hidden}
+.count{font:500 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--muted)}
+.count b{color:var(--gold2);font-weight:500}
+.ttl{font:600 19px/1.15 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.nav{display:flex;gap:6px;flex:none}
+.rbtn{appearance:none;border:1px solid var(--line);background:var(--glass);color:inherit;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .2s,color .2s}
+.rbtn:hover:not(:disabled){background:var(--gold);color:#000}
+.rbtn:disabled{opacity:.3;cursor:default}
+.bar{height:2px;background:rgba(255,255,255,.12);position:relative;margin:0 max(16px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-bottom,0px));max-width:888px;align-self:stretch}
+@media (min-width:952px){.bar{margin-left:auto;margin-right:auto;width:calc(100% - 32px)}}
+.bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(var(--p,0))}
+@keyframes up{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ttl{animation:none}.cta{animation:none}}
+@media (min-width:900px) and (max-height:760px){.prompt .top{padding:4px 6px 4px 14px}.copy{min-height:30px;font-size:12.5px}.col{gap:8px}.prompt pre{padding:6px 14px}}
+.shot.has-img{position:relative;border:1px solid rgba(255,255,255,.12);background:#191919;border-radius:18px;padding:0}
+.shot.has-img img{object-fit:contain}
+@media (max-width:899px){.shot.has-img{height:auto;width:min(100%,300px);margin:0 auto}.shot.has-img img{height:auto}}
+.card .inner>:first-child{margin-top:auto}.card .inner>:last-child{margin-bottom:auto}
+@media (min-width:900px){.card .inner{scrollbar-width:none}.split{grid-template-columns:1fr auto}.shot.has-img{height:min(481px,calc(100dvh - 240px));width:auto;aspect-ratio:4/5;min-height:0;position:relative;top:auto}}
+@media (min-width:900px) and (max-height:760px){.shot.has-img{height:min(481px,calc(100dvh - 200px))}}
+@media (min-width:900px){.split{align-items:center}}
+@media (min-width:900px){.meta{max-width:calc(var(--card-w) + 32px)}.bar{width:var(--card-w);max-width:none;margin-left:auto;margin-right:auto}}
+.cover .hd{display:grid;gap:14px}
+@media (min-width:900px){
+.cover .copy-box{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;column-gap:32px}
+.cover .txt{display:contents}
+.cover .eyebrow{grid-column:1;grid-row:1}
+.cover .hint{grid-column:2;grid-row:1;justify-self:end;align-self:start}
+.cover .hd{grid-column:1;grid-row:3;align-self:end;max-width:640px}
+.cover .chat{grid-column:2;grid-row:3;align-self:end;justify-self:end;width:420px}
+}
+.closing .inner{align-items:center;text-align:center}.closing .fim{justify-items:center}
+.closing .inner{position:relative}.closing .foot-mini{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center}
+.closing .inner>.fim{margin-bottom:auto}
+.trouble .inner{justify-content:center}
+.trio{display:grid;gap:12px}
+.tcard{position:relative;padding:16px 16px 16px 64px;border-radius:18px;background:var(--glass);border:1px solid rgba(255,255,255,.1)}
+.tcard .tn{position:absolute;left:16px;top:14px;font:600 26px/1 var(--font-display);color:var(--gold2)}
+.tcard h3{font-family:var(--font-body);font-weight:700;letter-spacing:0;font-size:18px;margin-bottom:2px}
+.tcard p{color:var(--muted);font-size:15px}
+@media (min-width:900px){.trio{grid-template-columns:repeat(3,1fr);gap:16px}.tcard{padding:64px 20px 20px}.tcard .tn{left:20px;top:18px;font-size:34px}.trouble h2{font-size:clamp(34px,4vw,44px)}}
+.flow code{white-space:nowrap}
+
+/* cópia só para o portfólio: só a capa e o último slide ficam legíveis; nas fases só a tag e o título ficam visíveis */
+.vitrine .card:not(.cover):not(.closing) .col>:not(.eyebrow):not(h2),.vitrine .card:not(.cover):not(.closing) .split>.shot,.vitrine .card:not(.cover):not(.closing) .inner>:not(.eyebrow):not(h2):not(.split){filter:blur(8px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.vitrine .copy{pointer-events:none;opacity:.45}
+</style>
+<script>document.documentElement.classList.add("vitrine");</script>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="track" id="track" tabindex="0" aria-label="Slides">
+
+    <!-- 1 CAPA -->
+    <article class="card cover" data-title="Como atualizar o seu site">
+      <div class="inner">
+        <div class="bg"></div>
+        <div class="copy-box">
+          <div class="txt">
+            <p class="eyebrow">Treinamento · Reobote</p>
+            <div class="hd">
+              <h1>Como atualizar o seu site.</h1>
+              <p class="lead">Você conversa com o <b>Claude</b> e ele faz a alteração. Sem código.</p>
+            </div>
+            <p class="hint"><span class="h-m">← Deslize para ver as 4 fases →</span><span class="h-d">Use as setas abaixo para ver as 4 fases →</span></p>
+          </div>
+          <div class="chat" aria-hidden="true">
+            <div class="bub me"><small>Você</small>Inclua uma casa em Guarulhos.</div>
+            <div class="bub ai"><small>Claude</small>Pronto! Revisei tudo e criei o PR. Posso fazer o merge?</div>
+          </div>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 2 FOTOS -->
+    <article class="card" data-title="Fase 1 · Fotos">
+      <div class="inner">
+        <div class="split">
+<div class="col">
+        <p class="eyebrow"><b>Fase 1</b> Antes de tudo</p>
+        <h2>Prepare as fotos</h2>
+        <ol class="flow">
+          <li><h3>Escolha de 5 a 15 fotos</h3><p>A primeira é a capa do cartão, então use a mais bonita.</p></li>
+          <li><h3>Salve em .jpg, com 1600 px</h3><p>Se passar de 500 KB, reduza em <code>squoosh.app</code>. Foto pesada deixa o site lento.</p></li>
+          <li><h3>Nomeie com o padrão</h3><p><code>nome-do-imovel-01.jpg</code>, <code>-02.jpg</code> e assim por diante. Sem acento, sem espaço, tudo minúsculo. Ex.: <code>casa-jardim-cumbica-01.jpg</code></p></li>
+        </ol>
+</div>
+        <figure class="shot has-img"><img src="img/passos/slide-02.png?v=2" alt="Pasta com as fotos nomeadas nome-do-imovel-01.jpg até 05.jpg" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 3 CLAUDE -->
+    <article class="card" data-title="Fase 2 · Abrir o Claude">
+      <div class="inner">
+        <div class="split">
+<div class="col">
+        <p class="eyebrow"><b>Fase 2</b> Claude</p>
+        <h2>Abra o Claude</h2>
+        <ol class="flow">
+          <li><h3>Abra o Claude no computador</h3><p>Clique no ícone do <b>Claude Code</b> para começar uma conversa de alteração.</p></li>
+          <li><h3>Peça a versão mais atual</h3><p>Sempre comece assim, para trabalhar em cima do site que está no ar.</p></li>
+        </ol>
+        <div class="prompt">
+          <div class="top"><span>Copie e cole</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Pega a versão mais atual do projeto Reobote para eu começar uma mudança.</pre>
+        </div>
+</div>
+        <figure class="shot has-img"><img src="img/passos/slide-03.png?v=2" alt="Claude com o projeto Reobote selecionado e o pedido para pegar a versão mais atual" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 4 INCLUIR -->
+    <article class="card" data-title="Fase 3 · Incluir imóvel">
+      <div class="inner">
+        <div class="split">
+<div class="col">
+        <p class="eyebrow"><b>Fase 3</b> O que eu quero fazer?</p>
+        <h2>Incluir um imóvel novo</h2>
+        <ol class="flow">
+          <li><h3>Peça o link da pasta</h3></li>
+        </ol>
+        <div class="prompt">
+              <div class="top"><span>Copie e cole</span><button class="copy" type="button">Copiar</button></div>
+              <pre class="txt">Quero incluir um imóvel novo, me manda o link da pasta para incluir as imagens.</pre>
+            </div>
+        <ol class="flow" style="counter-reset:s 1">
+          <li><h3>Coloque as fotos na pasta</h3><p>Use a pasta que o Claude mandou.</p></li>
+          <li><h3>Envie os dados</h3></li>
+        </ol>
+        <div class="prompt">
+          <div class="top"><span>Copie, cole e preencha</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Inclua: (um apartamento / uma casa)
+Na categoria: (Imóveis em Guarulhos / Imóveis para alugar / Imóvel em destaque)
+Nome do imóvel:
+Preço:
+Descrição do imóvel:
+Nomes das imagens do imóvel:
+Gere o próximo código de referência da sequência.</pre>
+        </div>
+</div>
+        <figure class="shot has-img"><img src="img/passos/slide-04.png?v=2" alt="Mensagem de exemplo para incluir um imóvel novo" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 5 REMOVER / ALTERAR -->
+    <article class="card" data-title="Fase 3 · Remover e alterar">
+      <div class="inner">
+        <div class="split">
+<div class="col">
+        <p class="eyebrow"><b>Fase 3</b> O que eu quero fazer?</p>
+        <h2>Remover ou alterar</h2>
+        <p class="lead">Use o <b>código de referência</b> que aparece no cartão do imóvel, como <code style="font:inherit;color:var(--gold2)">REO-0001</code>. Para remover uma foto, use o <b>número do arquivo</b>: "remova a foto 03 do REO-0005".</p>
+        <div class="prompt">
+          <div class="top"><span>Para remover</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Remova o imóvel (código de referência do imóvel)
+Remova a foto (número do arquivo, ex.: 03) do imóvel (código de referência do imóvel)
+Remova (X) informação do imóvel (código de referência do imóvel)</pre>
+        </div>
+        <div class="prompt">
+          <div class="top"><span>Para alterar</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Alteração no imóvel (código de referência do imóvel)
+Alterar de: (escreva como está hoje no site)
+Para: (escreva como deve ficar)</pre>
+        </div>
+</div>
+        <figure class="shot has-img"><img src="img/passos/slide-05.png?v=2" alt="Exemplo de pedido para remover o imóvel REO-0001 e alterar o REO-0002" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 5B DESTAQUE E DESFAZER -->
+    <article class="card" data-title="Fase 3 · Destaque e desfazer">
+      <div class="inner">
+        <p class="eyebrow"><b>Fase 3</b> O que eu quero fazer?</p>
+        <h2>Destaque e desfazer</h2>
+        <p class="lead">O <b>imóvel em destaque</b> é o grande da página inicial. Só um imóvel de venda fica em destaque por vez.</p>
+        <div class="prompt">
+          <div class="top"><span>Trocar o imóvel em destaque</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Quero que o imóvel em destaque seja o (código de referência do imóvel).</pre>
+        </div>
+        <div class="prompt">
+          <div class="top"><span>Desfazer a última publicação</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Desfaça a última publicação do site e volte ao que estava antes.</pre>
+        </div>
+        <p class="note"><b>Se o Claude disser que algo não faz parte do que você pode alterar</b>, não é erro: layout, cores, textos das seções e telefone são com o Bruno. Chame o Bruno e ele faz.</p>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 6 ATUALIZAR -->
+    <article class="card" data-title="Fase 4 · Atualizar">
+      <div class="inner">
+        <div class="split">
+<div class="col">
+        <p class="eyebrow"><b>Fase 4</b> Publicar</p>
+        <h2>Revise e autorize</h2>
+        <ol class="flow">
+          <li><h3>Peça a revisão</h3><p>O Claude confere tudo que foi alterado e cria o PR.</p></li>
+          <li><h3>Autorize o merge</h3><p>Se estiver tudo certo, responda "pode fazer o merge".</p></li>
+          <li><h3>Confira o site</h3><p>Em 1 a 5 minutos ele atualiza. Abra o site e recarregue: <code>Ctrl + F5</code> no Windows, <code>Cmd + Shift + R</code> no Mac. No celular, feche e abra a página.</p></li>
+        </ol>
+        <div class="prompt">
+          <div class="top"><span>Copie e cole</span><button class="copy" type="button">Copiar</button></div>
+          <pre class="txt">Revise tudo que foi alterado. Está correto e pronto para criar o PR e atualizar a branch?</pre>
+        </div>
+        <p class="note"><b>Na dúvida, não autorize.</b> Responda "não faça o merge ainda" e explique o que está errado. Nada vai ao ar sem o seu sim.</p>
+</div>
+        <figure class="shot has-img"><img src="img/passos/slide-06.png?v=2" alt="Pergunta do Claude pedindo autorização para o merge, com as opções Sim e Não" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 7 SE ALGO DER ERRADO -->
+    <article class="card trouble" data-title="Se algo der errado">
+      <div class="inner">
+        <p class="eyebrow">Suporte</p>
+        <h2>Se algo der errado</h2>
+        <div class="trio">
+          <div class="tcard"><span class="tn">01</span><h3>Pedido de permissão estranho</h3><p>O Claude pede para acessar algo que você não pediu.</p></div>
+          <div class="tcard"><span class="tn">02</span><h3>Aparece um erro</h3><p>Uma mensagem de erro ou algo que você não entendeu.</p></div>
+          <div class="tcard"><span class="tn">03</span><h3>O site não atualizou</h3><p>Passaram 5 minutos, você recarregou a página e nada mudou.</p></div>
+        </div>
+        <p class="note"><b>A regra é simples: não autorize nada e chame o Bruno.</b> Se você não tem certeza, parar é sempre seguro.</p>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 8 FECHAMENTO -->
+    <article class="card closing" data-title="Dúvidas">
+      <div class="inner">
+        <h2>Seu site atualizado numa conversa.</h2>
+        <p class="lead">Ficou com dúvida em algum passo? Chame o Bruno.</p>
+        <div class="fim">
+          <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Falar com o Bruno</a>
+        </div>
+        <p class="mini foot-mini">Reobote · Seu site trabalhando por você.</p>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+  </div>
+
+  <div class="meta">
+    <div class="cap"><span class="count"><b id="cur">01</b> / <span id="tot">08</span></span><span class="ttl" id="ttl"></span></div>
+    <div class="nav">
+      <button type="button" class="rbtn" id="prev" aria-label="Slide anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="rbtn" id="next" aria-label="Próximo slide"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" id="live" aria-live="polite"></div>
+</div>
+
+<script>
+const CONFIG = { whatsapp: "5511945922976", mensagem: "Olá Bruno! Tenho uma dúvida sobre o treinamento de como atualizar o site da Reobote." };
+const $ = (s) => document.querySelector(s);
+$("#wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensagem);
+
+/* copiar prompts */
+document.querySelectorAll(".copy").forEach((b) => {
+  b.onclick = async () => {
+    const t = b.closest(".prompt").querySelector(".txt").textContent;
+    try { await navigator.clipboard.writeText(t); }
+    catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+    b.dataset.ok = "1"; b.textContent = "Copiado ✓";
+    setTimeout(() => { b.dataset.ok = "0"; b.textContent = "Copiar"; }, 1600);
+  };
+});
+
+/* carrossel com foco */
+const BLUR = 6;
+const track = $("#track");
+const cards = Array.from(track.querySelectorAll(".card"));
+const n = cards.length;
+const pad2 = (v) => (v < 10 ? "0" + v : String(v));
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const focusOf = (d, blur) => { const a = Math.min(Math.abs(d), 1); return { scale: 1 - 0.12 * a, blur: Math.min(Math.abs(d), 2) * blur, opacity: 1 - 0.55 * a, saturate: 1 - 0.45 * a }; };
+const nearestIndex = (centers, c) => { let b = 0; for (let i = 1; i < centers.length; i++) if (Math.abs(centers[i] - c) < Math.abs(centers[b] - c)) b = i; return b; };
+$("#tot").textContent = pad2(n);
+let active = -1;
+function setActive(i) {
+  if (i === active) return;
+  active = i;
+  cards.forEach((c, j) => {
+    c.dataset.on = j === i ? "1" : "0";
+    const inner = c.querySelector(".inner");
+    if (j === i) inner.removeAttribute("inert"); else inner.setAttribute("inert", "");
+    c.setAttribute("aria-hidden", j === i ? "false" : "true");
+  });
+  $("#cur").textContent = pad2(i + 1);
+  const t = $("#ttl"), novo = t.cloneNode(false);
+  novo.textContent = cards[i].dataset.title; t.replaceWith(novo);
+  $("#prev").disabled = i === 0; $("#next").disabled = i === n - 1;
+  $("#live").textContent = "Slide " + (i + 1) + " de " + n + ": " + cards[i].dataset.title;
+}
+function paint() {
+  const mid = track.scrollLeft + track.clientWidth / 2;
+  const centers = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+  const w = cards[0].offsetWidth || 1, rm = reduceMotion();
+  cards.forEach((c, i) => {
+    const f = focusOf((centers[i] - mid) / w, rm ? 0 : BLUR);
+    c.style.transform = "scale(" + f.scale.toFixed(4) + ")";
+    c.style.filter = f.blur > 0.05 ? "blur(" + f.blur.toFixed(2) + "px) saturate(" + f.saturate.toFixed(3) + ")" : "none";
+    c.style.opacity = f.opacity.toFixed(3);
+  });
+  const max = track.scrollWidth - track.clientWidth;
+  $("#bar").style.setProperty("--p", max > 0 ? (track.scrollLeft / max).toFixed(4) : "0");
+  setActive(nearestIndex(centers, mid));
+}
+let raf = 0;
+const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
+track.addEventListener("scroll", onScroll, { passive: true });
+new ResizeObserver(onScroll).observe(track);
+paint();
+function scrollToIndex(i, smooth = true) {
+  i = Math.max(0, Math.min(n - 1, i)); const c = cards[i];
+  track.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2, behavior: smooth && !reduceMotion() ? "smooth" : "auto" });
+}
+const step = (d) => scrollToIndex(active + d);
+$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+cards.forEach((c, i) => { c.querySelector(".veil").onclick = () => scrollToIndex(i); });
+$("#deck").addEventListener("keydown", (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else return;
+  e.preventDefault();
+});
+let drag = null, justDragged = false;
+track.addEventListener("pointerdown", (e) => { if (matchMedia("(min-width:900px) and (pointer:fine)").matches) return; if (e.pointerType !== "mouse" || e.button !== 0) return; drag = { x: e.clientX, left: track.scrollLeft, moved: false }; });
+track.addEventListener("pointermove", (e) => {
+  if (!drag) return; const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; track.dataset.drag = "1"; track.setPointerCapture(e.pointerId); }
+  if (drag.moved) track.scrollLeft = drag.left - dx;
+});
+const endDrag = () => { const d = drag; drag = null; if (d && d.moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); track.dataset.drag = "0"; scrollToIndex(active); } };
+track.addEventListener("pointerup", endDrag); track.addEventListener("pointercancel", endDrag);
+track.addEventListener("click", (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+</script>
+</body></html>

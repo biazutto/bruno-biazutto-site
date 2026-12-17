@@ -1,0 +1,35 @@
+/* Home: "Vamos tirar sua ideia do papel?" com o gradiente que sobe na rolagem (js/revela.js) */
+/* sobe 2px para não sobrar linha na emenda com a seção de cima */
+.revela { position: relative; text-align: center; background: #0b0b0f; }
+.revela__palco { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 120px 0; }
+
+.revela__depois { color: #fff; max-width: 90%; }
+.revela__titulo {
+  font-family: var(--titulo); font-weight: 600; font-size: clamp(38px, 5.4vw, 80px);
+  letter-spacing: -0.03em; line-height: 1.05; margin: 0;
+}
+.revela__titulo span { display: block; }
+.revela__depois .revela__titulo span { color: rgba(245, 245, 247, .5); }
+.revela__depois .contato__botoes { margin-top: 44px; }
+
+/* título de partículas (js/magico.js): caixa de vidro, texto aparece quando as partículas se juntam */
+.revela__magico {
+  position: relative; display: inline-block; padding: clamp(24px, 3vw, 44px) clamp(28px, 4vw, 64px);
+  border-radius: 12px; background: rgba(15, 15, 15, .8); border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+}
+.revela__magico canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.revela__magico .revela__titulo { white-space: nowrap; position: relative; opacity: 0; transition: opacity .2s; user-select: none; }
+.revela__magico.texto .revela__titulo { opacity: 1; }
+.revela__magico.sem-ls .revela__titulo { letter-spacing: 0; }
+/* sem JS ou sem canvas: só o texto */
+.revela__magico:not(:has(canvas)) .revela__titulo { opacity: 1; }
+
+/* "Fale comigo" do menu leva ao começo desta seção */
+.revela__ancora { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+
+@media (max-width: 900px) {
+  .revela__titulo { font-size: clamp(26px, 7.6vw, 54px); }
+  .revela__magico { padding: 22px 22px; }
+  .revela__depois .contato__botoes { margin-top: 32px; }
+}

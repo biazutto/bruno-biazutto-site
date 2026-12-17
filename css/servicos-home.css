@@ -1,0 +1,159 @@
+/* Home: secao Servicos (cinco cards) */
+.secao--servicos { background: #e2e2e0; color: #0b0b0f; text-align: center; }
+.secao--servicos .secao__titulo { margin-bottom: 16px; }
+.servicos__sub { font-size: 15px; line-height: 1.5; margin: 0 0 40px; }
+.svcs { list-style: none; margin: 0 auto; padding: 0; max-width: 1062px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.svc {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  height: 100%; aspect-ratio: 169 / 186; padding: 24px; border-radius: 18px;
+  background: #26262a; color: #fff; text-align: center; text-decoration: none;
+  position: relative; isolation: isolate; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+}
+.svc__icone { flex: 1; width: 100%; display: grid; place-items: center; color: #fff; }
+.svc__nome { display: block; margin-top: 12px; font-size: 18px; line-height: 1.25; }
+
+/* zoom no card sob o mouse */
+.svcs li { position: relative; }
+.svcs li:hover, .svcs li:focus-within { z-index: 1; }
+.svc:hover, .svc:focus-visible { transform: scale(1.08); box-shadow: 0 24px 48px -18px rgba(11, 11, 15, .5); }
+
+/* luz que segue o cursor: um brilho no fundo da secao e outro dentro dos cards */
+.secao--servicos { position: relative; padding: 0; }
+.svcs-palco { position: relative; overflow: hidden; isolation: isolate; padding: 140px 0; }
+.svcs-palco::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(99, 91, 255, .34), transparent 70%);
+  opacity: 0; transition: opacity .4s;
+  /* o brilho some antes das bordas, sem corte na emenda com a próxima seção */
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(transparent, #000 22%, #000 62%, transparent 96%);
+}
+.svc::before, .svc::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .4s;
+}
+/* reflexo no corpo do card */
+.svc::before { z-index: -1; background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, .42), transparent 70%); }
+/* contorno aceso */
+.svc::after {
+  padding: 1.5px;
+  background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), #c3c8ff, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.secao--servicos.is-luz .svcs-palco::before, .secao--servicos.is-luz .svc::before, .secao--servicos.is-luz .svc::after { opacity: 1; }
+
+/* cards chegando com a rolagem (js/servicos-deal.js) */
+.secao--servicos.com-deal { height: 200vh; }
+.com-deal .svcs-palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+.com-deal .svcs { position: relative; transform-style: preserve-3d; }
+.com-deal .svcs li { transform-style: preserve-3d; }
+/* a camada de luz do card pousado só existe enquanto ele está aceso, e nunca recebe o mouse */
+.deal-voo, .deal-face.deal-resto-luz { display: none; pointer-events: none; }
+.com-deal li.acesa > .deal-face.deal-resto-luz { display: flex; position: absolute; inset: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.com-deal .svcs li:hover .deal-resto-luz { transform: scale(1.08); }
+.com-deal li.voando > .svc, .com-deal li.voando > .deal-face.deal-resto-luz { visibility: hidden; }
+.com-deal li.voando > .deal-voo { display: block; position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.com-deal.pousou .svcs { perspective: none !important; transform-style: flat; }
+.com-deal.pousou .svcs li { transform-style: flat; }
+.deal-tira { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; }
+.deal-recorte { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 18px; }
+.deal-resto { position: absolute; inset: 0; transform-style: preserve-3d; }
+.deal-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  padding: 24px; border-radius: 18px; background: #3a3a3c; color: #fff; text-align: left;
+}
+.deal-face svg * { animation: none !important; }
+.deal-face--luz {
+  background: linear-gradient(150deg, #818cf8, #4f46e5 70%);
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000 calc(var(--fill, 0) * 150% - 40%), transparent calc(var(--fill, 0) * 150%));
+  mask-image: radial-gradient(circle at 100% 0, #000 calc(var(--fill, 0) * 150% - 40%), transparent calc(var(--fill, 0) * 150%));
+}
+.deal-sombra { position: absolute; inset: 0; pointer-events: none; background: #040a26; opacity: var(--sh, 0); }
+.deal-sombra--d { background: linear-gradient(270deg, #040a26, transparent 45%); opacity: var(--edge-r, 0); }
+.deal-sombra--e { background: linear-gradient(90deg, #040a26, transparent 45%); opacity: var(--edge-l, 0); }
+
+@media (max-width: 900px) {
+  .svcs-palco { padding: 88px 0; }
+  .deal-face { padding: 18px; }
+  .secao--servicos .secao__titulo { margin-bottom: 12px; }
+  .servicos__sub { margin-bottom: 28px; }
+  .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 460px; gap: 10px; }
+  .svcs li:last-child { grid-column: 1 / -1; }
+  .svc { padding: 18px; aspect-ratio: auto; min-height: 150px; }
+  .svc__nome { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc { transition: none; }
+  .svc:hover, .svc:focus-visible { transform: none; }
+}
+
+/* ícones em loop, no estilo dos loaders (só CSS em transform, opacity e clip-path), cada um ligado ao assunto do card */
+.i-svg { width: 46px; height: 46px; }
+.i-svg * { transform-box: fill-box; transform-origin: center; }
+@keyframes i-gira { to { rotate: 360deg; } }
+@keyframes i-pulsa { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* Manutenção com IA: anel de trabalho girando em volta de uma faísca */
+.i-gira { transform-origin: 20px 20px !important; transform-box: view-box !important; animation: i-gira 1.2s linear infinite; }
+.i-brilho { animation: i-brilho 1.6s ease-in-out infinite; }
+@keyframes i-brilho { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.6) rotate(45deg); opacity: .55; } }
+
+/* Landing Pages: a página se escreve e o botão de ação pulsa */
+.i-escreve { transform-origin: left center !important; animation: i-escreve 2.8s cubic-bezier(.23, 1, .32, 1) infinite; }
+.i-escreve--2 { animation-delay: .25s; }
+@keyframes i-escreve { 0% { transform: scaleX(0); } 30%, 80% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.i-cta { animation: i-cta 2.8s ease-in-out infinite; }
+@keyframes i-cta { 0%, 45%, 75%, 100% { transform: scale(1); } 55% { transform: scale(.82); } 65% { transform: scale(1.1); } }
+
+/* Sites Institucionais: a janela do site, com o conteúdo carregando em linhas */
+.i-janela { width: 46px; height: 38px; border: 2.4px solid currentColor; border-radius: 7px; padding: 5px 6px; display: flex; flex-direction: column; gap: 4px; }
+.i-topo { display: flex; gap: 3px; margin-bottom: 1px; }
+.i-topo i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.i-osso { position: relative; overflow: hidden; display: block; height: 5px; border-radius: 99px; background: currentColor; }
+.i-osso--t { width: 100%; }
+.i-osso--c { width: 62%; }
+.i-osso::after { content: ""; position: absolute; inset: 0; translate: -100% 0; background: linear-gradient(90deg, transparent, rgba(38, 38, 42, .6), transparent); animation: i-passa 1.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.i-osso:nth-of-type(2)::after { animation-delay: .15s; }
+.i-osso:nth-of-type(3)::after { animation-delay: .3s; }
+@keyframes i-passa { 70%, 100% { translate: 100% 0; } }
+
+/* Vitrine de Produtos: um item cai na sacola e ela dá uma assentada */
+.i-sacola { transform-origin: 20px 36px !important; transform-box: view-box !important; animation: i-sacola 2.4s infinite; }
+.i-item { animation: i-item 2.4s infinite; }
+@keyframes i-item {
+  0% { translate: 0 -2px; opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  10% { opacity: 1; }
+  45% { translate: 0 24px; opacity: 1; }
+  52%, 100% { translate: 0 26px; opacity: 0; }
+}
+@keyframes i-sacola {
+  0%, 44% { transform: scale(1); }
+  50% { transform: scale(1.06, .94); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  66%, 100% { transform: scale(1); }
+}
+
+/* Portal de Aprovação: gira esperando, fecha o anel e aprova com um check */
+.i-ok { display: grid; place-items: center; }
+.i-ok > svg { grid-area: 1 / 1; width: 46px; height: 46px; }
+.i-ok > svg:first-child { animation: i-gira 700ms linear infinite; }
+.ld-arco { stroke-dasharray: 25 100.5; animation: ld-fecha 2.8s infinite; }
+@keyframes ld-fecha {
+  0%, 62% { stroke-dasharray: 25 100.5; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  72%, 92% { stroke-dasharray: 100.5 100.5; }
+  100% { stroke-dasharray: 25 100.5; }
+}
+.ld-check path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: ld-risca 2.8s infinite; }
+@keyframes ld-risca {
+  0%, 68% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  80%, 92% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+@media (max-width: 900px) { .i-svg, .i-ok > svg { width: 40px; height: 40px; } .svc__icone { padding: 14px 0 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .i-gira, .i-ok > svg:first-child { animation: i-pulsa 1.6s ease-in-out infinite; }
+  .i-brilho, .i-escreve, .i-cta, .i-osso::after, .i-sacola, .i-item, .ld-arco, .ld-check path { animation: none; }
+  .i-item { opacity: 0; }
+  .ld-arco { stroke-dasharray: 100.5 100.5; } .ld-check path { stroke-dashoffset: 0; }
+}

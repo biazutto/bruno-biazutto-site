@@ -1,0 +1,24 @@
+/* /sobre, abertura: foto com o anel, "Bruno" gigante atrás e o texto à direita (bloco claro) */
+.abre-sobre { --alt: 719px; /* foto + texto centralizados na página */ position: relative; height: var(--alt); overflow: hidden; isolation: isolate; background: #e2e2e0; color: #0b0b0f; }
+.abre-sobre__nome { position: absolute; left: -2.5%; bottom: 0; width: 105.5%; height: auto; aspect-ratio: 3135 / 672; z-index: -1; fill: #fff; overflow: visible; } /* só as laterais passam um pouco do bloco */
+.abre-sobre__nome text { font-family: var(--titulo); font-weight: 700; }
+.abre-sobre__foto { position: absolute; left: max(0px, calc(50% - 594px)); bottom: -4px; width: calc(var(--alt) * .846); } /* passa 4px da borda: a última linha da foto deixava um fio claro */
+.abre-sobre__foto .orh { max-width: none; }
+.abre-sobre__texto { position: absolute; left: min(calc(50% + 86px), calc(97% - min(36%, 440px))); top: 35%; translate: 0 -50%; width: min(36%, 440px); }
+.abre-sobre h1 { font-family: var(--corpo); font-size: 17px; font-weight: 700; text-transform: uppercase; line-height: 1.3; }
+.abre-sobre p { margin-top: 10px; font-size: 17px; line-height: 1.45; }
+
+/* logo branco vira preto sobre o bloco claro */
+.topo-claro .topo:not(.rolado):not(.aberto) .logo img { filter: invert(1); }
+
+/* menu escuro enquanto está sobre o bloco claro; ao rolar volta a pílula de sempre */
+.topo-claro .topo:not(.rolado):not(.aberto) .logo,
+.topo-claro .topo:not(.rolado):not(.aberto) .menu a,
+.topo-claro .topo:not(.rolado):not(.aberto) .menu-botao { color: #0b0b0f; }
+
+@media (max-width: 900px) {
+  .abre-sobre { height: auto; padding-top: 110px; display: flex; flex-direction: column; gap: 24px; }
+  .abre-sobre__texto { position: static; width: auto; translate: none; order: 0; padding: 0 5vw; }
+  .abre-sobre__foto { position: static; order: 1; width: min(100%, 520px); margin: 0 auto -4px; }
+  .abre-sobre__nome { bottom: 0; }
+}

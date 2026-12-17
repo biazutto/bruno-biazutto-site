@@ -1,0 +1,7 @@
+Vídeos do topo dos cards "Duas frentes de trabalho" (Home), em loop, sem som.
+
+frente-sites.mp4     -> card 01 Sites      (frente-sites.webp = primeiro quadro, aparece enquanto carrega)
+frente-sistemas.mp4  -> card 02 Sistemas
+
+Os arquivos sites.mp4 e sistemas.mp4 são os originais em 4K; o site usa as versões comprimidas (1280px).
+Para trocar: coloque o novo vídeo aqui e peça para gerar de novo as versões frente-*.

@@ -1,0 +1,154 @@
+/* ===================== ABERTURA DE /servicos: palavra gigante + cartão de crédito ===================== */
+.marca--cartao { --cw: clamp(300px, min(42cqw, 70cqh), 640px); }
+.marca--cartao .marca__vaga { height: calc(var(--cw) / 1.586); }  /* proporção de cartão de crédito (85,6 x 54 mm) */
+.marca--cartao .marca__face.cartao__face {
+  border-radius: calc(var(--cw) * .05);
+  background: linear-gradient(135deg, #6a62f3 0%, #4F46E5 52%, #3a33b8 100%);
+}
+.cartao__face > * { position: absolute; }
+.cartao__topo { left: 7%; right: 7%; top: 9%; display: flex; justify-content: space-between; align-items: center; font-size: calc(var(--cw) * .034); letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.cartao__topo svg { width: calc(var(--cw) * .06); height: calc(var(--cw) * .06); }
+.cartao__chip {
+  left: 7%; top: 26%; width: calc(var(--cw) * .13); height: calc(var(--cw) * .1); border-radius: calc(var(--cw) * .018);
+  background: linear-gradient(135deg, #e9ecff, #a9b1fb 50%, #dfe3ff); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5);
+}
+.cartao__chip::before, .cartao__chip::after { content: ''; position: absolute; background: rgba(79, 70, 229, .35); }
+.cartao__chip::before { left: 33%; right: 33%; top: 0; bottom: 0; border-left: 1px solid rgba(79, 70, 229, .45); border-right: 1px solid rgba(79, 70, 229, .45); background: none; }
+.cartao__chip::after { left: 0; right: 0; top: 50%; height: 1px; }
+.cartao__frase { left: 7%; right: 7%; top: 44%; margin: 0; font-family: var(--titulo); font-weight: 600; font-size: calc(var(--cw) * .066); line-height: 1.08; letter-spacing: -.012em; color: var(--branco); text-wrap: balance; }
+.cartao__pe { left: 7%; right: 7%; bottom: 8%; display: flex; justify-content: space-between; align-items: baseline; font-size: calc(var(--cw) * .032); color: rgba(255, 255, 255, .72); }
+.cartao__pe b { font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--branco); }
+.cartao__brilho { inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .13) 48%, transparent 60%); pointer-events: none; }
+
+/* celular (tela em pé): o cartão ocupa quase toda a largura */
+@container (max-aspect-ratio: 1/1) {
+  .marca--cartao .marca__palco { --cw: min(86cqw, 60cqh); top: 24cqh; height: 44cqh; }
+}
+@media (max-width: 700px) {
+  .marca--cartao .marca__palco { top: 22cqh; }
+}
+.cartao__pe { font-size: calc(var(--cw) * .04); letter-spacing: .14em; text-transform: uppercase; color: var(--branco); }
+.cartao__frase { top: 34%; font-size: calc(var(--cw) * .1); }
+
+/* cartão de vidro: translúcido, desfocando a palavra e o brilho que passam por trás */
+.marca--cartao .marca__face.cartao__face {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .26) 0%, rgba(129, 140, 248, .24) 45%, rgba(79, 70, 229, .16) 100%);
+  backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.marca--cartao .cartao__brilho { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .22) 46%, transparent 62%); }
+.marca--cartao .marca__faixa { width: calc(var(--cw) / 7 + .35px); }  /* quase sem sobreposição, para o vidro não listrar */
+.marca--cartao .marca__face.cartao__face {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .34) 0%, rgba(160, 168, 255, .3) 45%, rgba(110, 102, 240, .26) 100%);
+}
+/* fundo bem desfocado (vidro fosco) */
+.marca--cartao .marca__face.cartao__face {
+  backdrop-filter: blur(44px) saturate(1.8); -webkit-backdrop-filter: blur(44px) saturate(1.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .3) 0%, rgba(150, 158, 255, .26) 45%, rgba(100, 92, 235, .22) 100%);
+}
+
+/* vidro claro, como os cartões "Aprovados" do portal: branco fosco, texto escuro */
+.marca--cartao .marca__face.cartao__face {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .82) 0%, rgba(240, 242, 252, .66) 55%, rgba(226, 230, 248, .58) 100%);
+  backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), inset 0 1px 0 #fff;
+  color: var(--escuro);
+}
+.marca--cartao .cartao__topo { color: rgba(17, 17, 20, .55); }
+.marca--cartao .cartao__frase, .marca--cartao .cartao__pe { color: var(--escuro); }
+.marca--cartao .cartao__brilho { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 46%, transparent 62%); }
+.marca--cartao .marca__face.cartao__face { box-shadow: none; }
+.marca--cartao .marca__faixa { width: calc(var(--cw) / 7 + 1px); }
+.marca--cartao .marca__faixa { width: var(--cw); }
+
+/* vidro de verdade: quase transparente, só desfoca o que passa por trás (as letras da palavra) */
+.marca--cartao .marca__face.cartao__face {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .06) 100%);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+  color: var(--branco);
+}
+.marca--cartao .cartao__topo { color: rgba(255, 255, 255, .8); }
+.marca--cartao .cartao__frase, .marca--cartao .cartao__pe { color: var(--branco); }
+.marca--cartao .cartao__brilho { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .18) 46%, transparent 62%); }
+/* o cartão sobe e cobre metade das letras, para o desfoque aparecer */
+.marca--cartao .marca__palco { top: 8cqh; }
+@container (max-aspect-ratio: 1/1) { .marca--cartao .marca__palco { top: 14cqh; } }
+@media (max-width: 700px) { .marca--cartao .marca__palco { top: 12cqh; } }
+.marca--cartao .marca__face.cartao__face {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .12) 0%, rgba(11, 11, 15, .3) 100%);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.marca--cartao .marca__palco { top: 2cqh; }
+@container (max-aspect-ratio: 1/1) { .marca--cartao .marca__palco { top: 9cqh; } }
+@media (max-width: 700px) { .marca--cartao .marca__palco { top: 8cqh; } }
+.marca--cartao .marca__palco { top: 5cqh; }
+.marca--cartao .cartao__frase { top: 45%; }
+.marca--cartao .cartao__frase, .marca--cartao .cartao__pe, .marca--cartao .cartao__topo { text-shadow: 0 1px 14px rgba(11, 11, 15, .55); }
+
+/* versão final: cartão menor, vidro cinza escuro que só desfoca as letras (como na referência) */
+.marca--cartao { --cw: clamp(260px, min(29cqw, 52cqh), 460px); }
+.marca--cartao .marca__palco { top: 13cqh; }
+.marca--cartao .marca__face.cartao__face {
+  background: rgba(255, 255, 255, .13);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+  border-radius: calc(var(--cw) * .06);
+}
+.marca--cartao .cartao__brilho { display: none; }
+.marca--cartao .cartao__topo { top: 12%; font-size: calc(var(--cw) * .038); letter-spacing: .04em; color: var(--branco); text-shadow: none; }
+.marca--cartao .cartao__frase { top: 46%; font-size: calc(var(--cw) * .072); text-shadow: none; }
+.marca--cartao .cartao__pe { bottom: 11%; font-size: calc(var(--cw) * .038); letter-spacing: .04em; text-shadow: none; }
+@container (max-aspect-ratio: 1/1) {
+  .marca--cartao .marca__palco { --cw: min(78cqw, 56cqh); top: 16cqh; }
+}
+@media (max-width: 700px) { .marca--cartao .marca__palco { top: 14cqh; } }
+.marca--cartao .marca__palco { top: 5cqh; }
+@container (max-aspect-ratio: 1/1) { .marca--cartao .marca__palco { top: 19cqh; } }
+@media (max-width: 700px) { .marca--cartao .marca__palco { top: 19cqh; } }
+
+/* vidro por cópia borrada da palavra (js/cartao.js): sem backdrop-filter */
+.marca--cartao .marca__face.cartao__face { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.cartao__sonda { position: absolute; width: 0; height: 0; pointer-events: none; }
+.marca__vidro { position: absolute; inset: 0; z-index: 2; background: var(--escuro); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.marca__vidro.pronto { opacity: 1; }
+.marca__palavra--copia { z-index: auto; }
+.marca__palavra--copia .marca__linha { animation: none; filter: blur(calc(var(--cw) * .045)); }
+.marca__palavra--copia .marca__linha { opacity: .55; }
+.marca--cartao .marca__palco { top: 10cqh; }
+@container (max-aspect-ratio: 1/1) { .marca--cartao .marca__palco { top: 19cqh; } }
+@media (max-width: 700px) { .marca--cartao .marca__palco { top: 19cqh; } }
+.marca--cartao .cartao__frase { top: 52%; }
+.marca--cartao .cartao__frase, .marca--cartao .cartao__pe, .marca--cartao .cartao__topo { text-shadow: 0 1px 12px rgba(11, 11, 15, .6); }
+
+/* a cedilha do ç passa da caixa do SVG: a entrada não pode recortar embaixo */
+.marca--cartao .marca__linha { animation-name: marca-bate-cartao; }
+@keyframes marca-bate-cartao {
+  0% { opacity: 0; transform: translateY(34%) scaleY(1.18); clip-path: inset(100% 0 -40% 0); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; clip-path: inset(0 0 -40% 0); }
+}
+
+/* /servicos no celular: o corpo da página não pode passar da largura da tela (senão o navegador amplia tudo) */
+@media (max-width: 900px) {
+  .antes-agora { grid-template-columns: 1fr; margin-bottom: 64px; }
+  .sistemas { grid-template-columns: 1fr; }
+  .inclui { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .servico { padding: 88px 0; }
+  .antes, .agora { padding: 28px 24px; }
+  .antes h3, .agora h3 { font-size: 26px; }
+}
+
+/* abertura no celular: cartão maior e mais centrado entre a palavra e o texto */
+@container (max-aspect-ratio: 1/1) {
+  .marca--cartao .marca__palco { --cw: min(84cqw, 58cqh); top: 22cqh; height: 48cqh; }
+  .marca--cartao .cartao__frase { font-size: calc(var(--cw) * .088); }
+  .marca--cartao .cartao__topo, .marca--cartao .cartao__pe { font-size: calc(var(--cw) * .042); }
+}
+@container (max-aspect-ratio: 1/1) {
+  .marca--cartao .marca__palco { top: 17cqh; }
+  .marca--cartao .cartao__frase { font-size: calc(var(--cw) * .076); top: 50%; }
+}
+@media (max-width: 700px) { .marca--cartao .marca__palco { top: 17cqh; } }

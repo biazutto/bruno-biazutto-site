@@ -1,0 +1,69 @@
+/* /servicos, "Sistemas": bloco claro com abas e um painel escuro de duas colunas */
+.sis { padding: 120px 0 140px; background: var(--claro); color: var(--texto-claro); text-align: center; }
+.sis__dentro { width: min(1062px, 90%); margin: 0 auto; }
+.sis__titulo { font-family: var(--titulo); font-weight: 700; font-size: clamp(34px, 3.2vw, 44px); line-height: 1.1; }
+/* seletor: um trilho cinza com as duas opções; a pílula roxa (js/servicos-abas.js) corre até a selecionada */
+.sis__abas { position: relative;display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; margin: 24px auto 42px; padding: 5px; border-radius: 30px; background: rgba(17, 17, 20, .09); }
+.sis__abas button { font: inherit; font-size: 17px; padding: 8px 20px; border-radius: 99px; border: 0; background: none; color: rgba(17, 17, 20, .55); cursor: pointer; position: relative; z-index: 1; transition: background .25s, color .3s; }
+.sis__abas button:hover { color: var(--texto-claro); background: rgba(255, 255, 255, .7); }
+.sis__abas button[aria-selected="true"] { background: none; color: #fff; }
+.sis__pilula { position: absolute; left: 0; top: 0; border-radius: 99px; background: var(--destaque); box-shadow: 0 6px 16px rgba(17, 17, 20, .22); transition: transform .4s cubic-bezier(.34, 1.3, .5, 1), width .4s cubic-bezier(.34, 1.3, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .sis__pilula { transition: none; } }
+
+/* cards dos sistemas: moldura escura com o painel do produto dentro (índigo = base, --pronto = azul) */
+.sistema-card { display: grid; grid-template-columns: 1.05fr 1fr; gap: 8px; padding: 8px; background: var(--bg-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-card); text-align: left; }
+.sistema-card[hidden] { display: none; }
+/* troca de aba: o card novo desliza para dentro (classes postas por js/servicos-abas.js) */
+.sis { overflow: hidden; }
+.painel.entra-direita { animation: painel-entra 1.1s cubic-bezier(.33, .1, .25, 1) both; --de: 44px; }
+.painel.entra-esquerda { animation: painel-entra 1.1s cubic-bezier(.33, .1, .25, 1) both; --de: -44px; }
+@keyframes painel-entra { from { opacity: 0; transform: translateX(var(--de)) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .painel.entra-direita, .painel.entra-esquerda { --de: 0px; } }
+
+.sistema-card__produto { background: var(--indigo-950); border-radius: var(--radius-panel); padding: 56px 48px; }
+.sistema-card__selo { display: inline-block; font-size: 12px; color: var(--indigo-300); background: rgba(129,140,248,.14); border-radius: var(--radius-pill); padding: 4px 12px; margin-bottom: 20px; }
+.sistema-card__titulo { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(24px, 2.2vw, 28px); line-height: 1.2; color: var(--text-on-dark); }
+.sistema-card__apoio { margin-top: 6px; color: var(--indigo-300); font-style: normal; }
+.sistema-card__texto { margin-top: 32px; font-size: 17px; color: var(--indigo-200); line-height: 1.6; }
+
+.sistema-card__passos { padding: 32px 40px; display: flex; flex-direction: column; justify-content: center; }
+.passos { list-style: none; margin: 0; padding: 0; }
+.passo { display: flex; gap: 16px; padding: 14px 0; line-height: 1.4; border-bottom: 1px solid var(--line-dark); }
+.passo:last-of-type { border-bottom: none; }
+.passo__numero { font-family: 'Clash Display', sans-serif; font-weight: 600; color: var(--indigo-400); min-width: 24px; }
+.passo__titulo { display: block; color: var(--text-on-dark); font-weight: 500; }
+.passo__desc { display: block; color: var(--text-muted-dark); }
+/* com o mouse em cima (ou no toque), o passo anda para a direita e aparece um check à esquerda do número, na cor do card */
+.passo { position: relative; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
+.passo::before { content: ''; position: absolute; left: -22px; top: calc(14px + .7em - 8px); width: 16px; height: 16px; background: var(--indigo-400); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E") center / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E") center / 100% no-repeat; opacity: 0; scale: .4; transition: opacity .25s, scale .4s cubic-bezier(.34, 1.8, .5, 1); }
+.sistema-card--pronto .passo::before { background: var(--sky-400); }
+.passo:hover, .passo:active { translate: 22px 0; }
+.passo:hover::before, .passo:active::before { opacity: 1; scale: 1; }
+@media (max-width: 768px) { .passo:hover, .passo:active { translate: 16px 0; } .passo::before { left: -16px; width: 13px; height: 13px; } }
+@media (prefers-reduced-motion: reduce) { .passo::before { scale: none; } }
+
+.sistema-card__cta { display: block; width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: var(--radius-pill); background: var(--indigo-600); color: #FFFFFF; font-weight: 500; text-align: center; cursor: pointer; transition: background .2s; }
+.sistema-card__cta:hover { background: var(--indigo-700); }
+
+.sistema-card--pronto .sistema-card__produto { background: var(--sky-950); }
+.sistema-card--pronto .sistema-card__selo { color: var(--sky-300); background: rgba(56,189,248,.14); }
+.sistema-card--pronto .sistema-card__apoio { color: var(--sky-300); }
+.sistema-card--pronto .sistema-card__texto { color: var(--sky-200); }
+.sistema-card--pronto .passo__numero { color: var(--sky-400); }
+.sistema-card--pronto .sistema-card__cta { background: var(--sky-400); color: var(--sky-950); }
+.sistema-card--pronto .sistema-card__cta:hover { background: var(--sky-300); }
+
+/* as abas são só preto e branco sobre o trilho cinza */
+.sis__pilula { background: #0b0b0c; }
+
+@media (max-width: 900px) { .sis { padding: 72px 0; } }
+@media (max-width: 768px) {
+  .sistema-card { grid-template-columns: 1fr; }
+  .sistema-card__produto { padding: 32px 24px; }
+  .sistema-card__passos { padding: 16px 20px 20px; }
+}
+/* no celular as duas abas ficam lado a lado, com a letra um pouco menor */
+@media (max-width: 700px) {
+  .sis__abas { flex-wrap: nowrap; }
+  .sis__abas button { font-size: clamp(12.5px, 3.8vw, 15px); padding: 8px clamp(10px, 3.5vw, 16px); white-space: nowrap; }
+}

@@ -1,0 +1,28 @@
+/* /contato: "Qual o assunto?" (só se chega pelos botões "Fale comigo") */
+.assunto { min-height: 100svh; display: grid; place-items: center; padding: 130px 0 80px; text-align: center; background-color: #000; }
+.assunto__dentro { width: min(720px, 90%); }
+.assunto__titulo { font-family: var(--titulo); font-weight: 700; font-size: clamp(34px, 5vw, 56px); line-height: 1.1; }
+.assunto__sub { margin-top: 14px; color: var(--cinza); }
+.assunto__campo { max-width: 448px; margin: 36px auto 0; padding: 0; border: 0; text-align: left; }
+.assunto__campo legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.assunto__gatilho, .assunto__lista { width: 100%; border: 2px solid var(--branco); border-radius: 14px; background: #000; color: var(--branco); }
+.assunto__gatilho { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 24px; font: 600 16px/1.4 var(--corpo); text-align: left; cursor: pointer; }
+.assunto__gatilho svg { flex: none; width: 20px; height: 20px; transition: rotate .25s; }
+.assunto__gatilho[aria-expanded="true"] svg { rotate: 180deg; }
+.assunto__gatilho:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 3px; }
+.assunto__lista { margin-top: 8px; overflow: hidden; animation: assunto-abre .25s ease-out; }
+.assunto__lista[hidden] { display: none; }
+@keyframes assunto-abre { from { opacity: 0; translate: 0 -8px; } }
+.assunto__lista label { position: relative; display: block; cursor: pointer; }
+.assunto__lista label + label { border-top: 1px solid rgba(255, 255, 255, .16); }
+.assunto__lista input { position: absolute; opacity: 0; pointer-events: none; }
+.assunto__lista input + span { position: relative; display: block; padding: 14px 56px 14px 24px; transition: background .2s, color .2s; }
+.assunto__lista strong { display: block; font-weight: 600; font-size: 16px; }
+.assunto__lista label:hover input:not(:checked) + span { background: rgba(255, 255, 255, .1); }
+.assunto__lista input:checked + span { background: #fff; color: #000; }
+.assunto__lista input:checked + span::after { content: ''; position: absolute; right: 26px; top: 50%; width: 7px; height: 13px; border: solid #000; border-width: 0 2px 2px 0; transform: translateY(-65%) rotate(45deg); }
+.assunto__lista input:focus-visible + span { outline: 2px solid var(--lavanda); outline-offset: -4px; }
+.assunto .assunto__enviar { height: 50px; margin-top: 40px; padding: 0 38px; background: var(--branco); border-color: var(--branco); color: #111114; font-size: 16px; cursor: pointer; transition: color .4s, border-color .4s; }
+.assunto__enviar .cta__onda { background: #15803d; }
+.assunto .assunto__enviar.cheio { color: #fff; border-color: #15803d; }
+.assunto__aviso { min-height: 1.5em; margin-top: 16px; color: var(--lavanda); }

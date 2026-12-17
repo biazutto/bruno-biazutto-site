@@ -1,0 +1,10 @@
+Imagens do mural da seção "Vamos tirar sua ideia do papel?"
+
+Coloque aqui 10 imagens com estes nomes exatos:
+  mural-01.webp  mural-02.webp  mural-03.webp  mural-04.webp  mural-05.webp
+  mural-06.webp  mural-07.webp  mural-08.webp  mural-09.webp  mural-10.webp
+
+Formato: horizontal 16:9 (ex.: 1600 x 900 px), em .webp.
+Colunas do mural: 01-03 na esquerda, 04-07 no meio, 08-10 na direita.
+Origem atual: 01 Reobote BG, 02 Reobote, 03 Attos (2) mais vendidos, 04 Portal (Olá Marina), 05 Asisto, 06 Attos (1) popup, 07 3G, 08 Portal BG, 09 Attos BG, 10 Livia BG (arquivos de img/projetos).
+Enquanto um arquivo não existir, o site mostra o espaço marcado com o número dele.

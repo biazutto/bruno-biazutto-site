@@ -1,0 +1,67 @@
+/* ===================== ABERTURA DE /projetos: palavra gigante + cards em leque ===================== */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.marca {
+  --g: clamp(16px, 2.4cqw, 36px);
+  --cw: clamp(120px, min(17cqw, 30cqh), 300px);   /* largura de um card */
+  --ct: 20cqh; --ch: 64cqh;                       /* faixa onde o leque fica */
+  --blur: clamp(6px, 1.2cqw, 16px);
+  --px: 0; --py: 0;                               /* posição do mouse (-1 a 1), via js/marca.js */
+  position: relative; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate;
+  container-type: size; background: var(--escuro); color: var(--branco);
+}
+.marca__palavra { position: absolute; left: var(--g); right: var(--g); top: 92px; margin: 0; z-index: 1; line-height: 0; }
+.marca__linha { display: block; width: 100%; height: auto; overflow: visible; animation: marca-bate 1s cubic-bezier(.16, .84, .3, 1) .15s both; }
+.marca__linha text { font-family: var(--titulo); font-weight: 700; fill: var(--claro); }
+.marca__palco { position: absolute; left: 0; right: 0; top: var(--ct); height: var(--ch); z-index: 3; perspective: 1200px; perspective-origin: 50% 30%; }
+.marca__sombras {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .45; mix-blend-mode: screen; filter: blur(calc(var(--blur) * 1.6));
+  transform: translate(calc(var(--px) * -22px + 3cqw), calc(var(--py) * -10px + 4.6cqh)) skewX(-14deg);
+}
+.marca__leque { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(18deg + var(--py) * -5deg)) rotateY(calc(var(--px) * 9deg)); }
+.marca__sombras .marca__leque { transform: rotateX(18deg); }
+.marca__vaga { position: absolute; left: 50%; top: 50%; width: var(--cw); height: calc(var(--cw) * 1.32); transform-style: preserve-3d; }
+.marca__voo { position: absolute; inset: 0; transform-style: preserve-3d; animation: marca-voa 1.5s cubic-bezier(.2, .75, .25, 1) both; animation-delay: var(--d, 0s); }
+.marca__sombras .marca__voo { animation-name: marca-voa-sombra; }
+.marca__boia { position: absolute; inset: 0; transform-style: preserve-3d; animation: marca-boia 7s ease-in-out infinite; animation-delay: var(--b, 0s); }
+/* cada card é uma corrente de faixas verticais, cada uma dobrando um pouco sobre a anterior (papel curvado) */
+.marca__faixa { position: absolute; top: 0; height: 100%; width: calc(var(--cw) / 7 + 1.5px); transform-style: preserve-3d; transform-origin: 0 50%; }
+.marca__recorte { position: absolute; inset: 0; overflow: hidden; }
+.marca__face { position: absolute; top: 0; height: 100%; width: var(--cw); background: var(--destaque); color: var(--branco); overflow: hidden; backface-visibility: hidden; }
+.marca__sombras .marca__face { background: var(--destaque); }
+.marca__sombras .marca__face > * { display: none; }
+.marca__nome { position: absolute; left: 9%; right: 9%; top: 7%; font-family: var(--titulo); font-weight: 600; font-size: calc(var(--cw) * .105); line-height: 1.02; letter-spacing: -.01em; }
+.marca__tipo { position: absolute; left: 9%; top: 36%; font-size: calc(var(--cw) * .05); line-height: 1.3; color: rgba(255, 255, 255, .72); }
+.marca__tipo b { display: block; font-weight: 500; color: var(--branco); }
+.marca__regua { position: absolute; left: 9%; right: 9%; top: 47%; height: 1px; background: rgba(255, 255, 255, .3); }
+.marca__foto { position: absolute; right: 9%; top: 52%; width: 52%; aspect-ratio: 1; overflow: hidden; background: #3b34c4; }
+.marca__foto img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.marca__num { position: absolute; left: 9%; bottom: 6%; font-size: calc(var(--cw) * .045); color: rgba(255, 255, 255, .62); font-variant-numeric: tabular-nums; }
+.marca__pe { position: absolute; left: var(--g); right: var(--g); bottom: clamp(16px, 3cqh, 32px); z-index: 6; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.marca__nota { margin: 0; max-width: 340px; font-size: 15px; line-height: 1.5; color: var(--cinza); }
+.marca__cta {
+  display: inline-flex; align-items: center; gap: 14px; height: 50px; padding: 0 10px 0 22px; border-radius: 999px;
+  background: var(--destaque); color: var(--branco); font-size: 15px; font-weight: 500; transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.marca__cta i { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; font-style: normal; transition: transform .25s; }
+.marca__cta:hover { transform: translateY(-2px); }
+.marca__cta:hover i { transform: rotate(-45deg); }
+.marca__entra { animation: marca-sobe .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes marca-bate { 0% { opacity: 0; transform: translateY(34%) scaleY(1.18); clip-path: inset(100% 0 0 0); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@keyframes marca-voa { 0% { opacity: 0; transform: translate3d(0, 60%, -500px) rotateZ(-30deg); filter: blur(10px); } 45% { opacity: .35; filter: blur(6px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes marca-voa-sombra { 0% { opacity: 0; transform: translate3d(0, 60%, -500px) rotateZ(-30deg); } 100% { opacity: 1; transform: none; } }
+@keyframes marca-boia { 0%, 100% { transform: translate3d(0, 0, 0) rotateZ(0); } 50% { transform: translate3d(0, -2.2%, 18px) rotateZ(.8deg); } }
+@keyframes marca-sobe { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* tela em pé (celular): cards maiores em relação à largura e mais abaixo da palavra */
+@container (max-aspect-ratio: 1/1) {
+  .marca__palco { --cw: min(30cqw, 24cqh); top: 24cqh; height: 52cqh; }
+}
+@media (max-width: 700px) {
+  .marca { height: 78svh; min-height: 520px; }
+  .marca__palco { top: 15cqh; }
+  .marca__palavra { top: 84px; }
+  .marca__pe { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .marca__nota { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marca__linha, .marca__voo, .marca__boia, .marca__entra { animation: none; }
+}

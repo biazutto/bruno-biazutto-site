@@ -1,0 +1,110 @@
+/* Home: seção Projetos em grade (port do layout "Ecommerce4" em HTML/CSS puro) */
+.grade-projetos { padding: 140px 0; }
+.grade-projetos__cabeca { max-width: 768px; margin: 0 auto 48px; text-align: center; }
+.grade-projetos__selo { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 999px; background: var(--destaque); color: var(--branco); font-size: 13px; font-weight: 500; }
+.grade-projetos__cabeca .secao__titulo { margin: 0; text-wrap: balance; }
+.grade-projetos__desc { margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: var(--cinza); text-wrap: balance; }
+.grade-projetos__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.cartaz { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: #14141a; color: var(--branco); }
+.cartaz img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.cartaz::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .92), rgba(0, 0, 0, .45) 48%, transparent 78%); }
+.cartaz:hover img, .cartaz:focus-visible img { transform: scale(1.05); }
+.cartaz__texto { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px; }
+.cartaz__marca { display: inline-block; margin-bottom: 8px; padding: 4px 10px; border-radius: 999px; background: var(--claro); color: var(--texto-claro); font-size: 12px; font-weight: 700; }
+.cartaz__nome { margin: 0; font-family: var(--titulo); font-weight: 600; font-size: 22px; line-height: 1.15; }
+.cartaz__desc { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .8); }
+.cartaz__pe { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .9); }
+.cartaz__pe svg { width: 16px; height: 16px; transition: transform .25s; }
+.cartaz:hover .cartaz__pe svg { transform: translateX(4px); }
+.grade-projetos__todos { margin-top: 40px; text-align: center; }
+@media (max-width: 1100px) { .grade-projetos__grade { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .grade-projetos { padding: 88px 0; } }
+@media (max-width: 620px) { .grade-projetos {  } .grade-projetos__grade { grid-template-columns: 1fr; gap: 16px; } .grade-projetos__cabeca { margin-bottom: 32px; } }
+@media (prefers-reduced-motion: reduce) { .cartaz:hover img, .cartaz:focus-visible img { transform: none; } }
+
+/* cartaz alto: imagem em cima, escurecendo até o preto, texto embaixo (modelo aprovado) */
+.grade-projetos__grade { max-width: 966px; margin: 0 auto; gap: 8px; }
+.cartaz { aspect-ratio: 236 / 365; background: #000; border: 1px solid rgba(255, 255, 255, .18); }
+.cartaz img { position: absolute; inset: 0; }
+.cartaz::after { background: linear-gradient(to bottom, transparent 18%, rgba(0, 0, 0, .55) 45%, #000 63%); }
+.cartaz__texto { padding: 0 24px 26px; top: 67%; bottom: 0; display: flex; flex-direction: column; }
+.cartaz__nome { font-size: 16px; }
+.cartaz__desc { margin-top: 10px; font-size: 13px; line-height: 1.35; color: rgba(255, 255, 255, .86); }
+.cartaz__pe { margin-top: auto; font-size: 13px; }
+.cartaz__pe svg { width: 13px; height: 13px; }
+@media (max-width: 1100px) { .grade-projetos__grade { max-width: 560px; } }
+@media (max-width: 620px) {
+  .grade-projetos__grade { max-width: 360px; gap: 12px; }
+  .cartaz { aspect-ratio: 4 / 5; }
+  .cartaz__nome { font-size: 20px; }
+  .cartaz__desc, .cartaz__pe { font-size: 14px; }
+}
+
+/* cartazes maiores */
+.grade-projetos .container { width: min(1360px, 94%); }
+.grade-projetos__grade { max-width: none; gap: 14px; }
+.cartaz__texto { padding: 0 28px 30px; }
+.cartaz__nome { font-size: 22px; }
+.cartaz__desc { font-size: 16px; }
+.cartaz__pe { font-size: 15px; }
+@media (max-width: 1100px) { .grade-projetos__grade { max-width: 760px; } }
+@media (max-width: 620px) {
+  .grade-projetos .container { width: calc(100% - 24px); }
+  .grade-projetos__grade { max-width: none; }
+}
+
+/* título em uma linha, sem selo; botão contornado embaixo */
+.grade-projetos__cabeca { max-width: 1000px; }
+.grade-projetos__cabeca .secao__titulo { max-width: none; }
+.cartaz__texto { top: 70%; }
+.grade-projetos__todos .botao { border-color: var(--destaque); }
+
+/* carrossel igual ao de /projetos: o card inteiro leva ao case */
+.casos.casos--home { padding: 0; }  /* carrossel.css vem depois e tem 72px/140px */
+.grade-projetos .grade-projetos__cabeca { margin-bottom: 40px; }
+.casos--home .caso__abrir { text-decoration: none; }
+.casos--home a.caso__abrir::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.casos--home .caso__corpo { position: static; }
+.casos--home .caso__tags { position: relative; z-index: 2; }
+.grade-projetos .casos--home + .container { display: none; }
+
+/* "Últimos Projetos": card mais baixo, texto do case, ficha e botão em pílula */
+.casos--home .casos__palco { max-width: 1062px; }
+.casos--home .casos__palco .caso--destaque { grid-template-columns: minmax(0, 540fr) minmax(0, 522fr); }
+.casos--home .casos__palco .caso--destaque .caso__visual { min-height: 0; aspect-ratio: 5 / 4; }
+.casos--home .casos__palco .caso--destaque .caso__corpo { padding: 44px 56px 28px; justify-content: flex-start; }
+.casos--home .casos__palco .caso--destaque .caso__nome { font-family: inherit; font-size: 22px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; margin-bottom: 14px; }
+.casos--home .casos__palco .caso--destaque .caso__desc { font-size: 16px; line-height: 1.5; margin-bottom: 32px; }
+.caso__ficha { display: flex; flex-wrap: wrap; gap: 16px 64px; margin: 0 0 28px; }
+.caso__ficha dt { font-size: 15px; color: var(--cinza); }
+.caso__ficha dd { margin: 0; font-size: 16px; font-weight: 700; }
+.casos--home .caso__abrir { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; height: 38px; padding: 0 0 0 16px; border: 1px solid var(--destaque); border-radius: 999px; color: var(--branco); font-size: 15px; font-weight: 400; }
+.casos--home .caso__abrir-icone { width: 36px; height: 36px; border-color: var(--destaque); }
+.casos--home .casos__setas { right: 40px; bottom: 36px; }
+.casos--home .casos__seta { width: 38px; height: 38px; }
+.casos--home .casos__seta--prox { background: var(--destaque); border-color: var(--destaque); color: var(--branco); }
+.casos--home .casos__tira { margin-top: 56px; }
+.casos--home .casos__mini { aspect-ratio: 25 / 17; }  /* mesma altura da tira em js/arco.js, para quem não tem WebGL */
+.casos--home .casos__pontos { display: none; }
+@media (max-width: 900px) {
+  .casos--home .casos__palco .caso--destaque { grid-template-columns: 1fr; }
+  .casos--home .casos__palco .caso--destaque .caso__visual { min-height: 0; aspect-ratio: 5 / 4; }
+  .casos--home .casos__palco .caso--destaque .caso__corpo { padding: 28px 24px 24px; }
+  .casos--home .casos__setas { right: 24px; bottom: 24px; }  /* mesma linha do botão "ver case completo" */
+  .casos--home .caso__abrir { margin-top: 28px; }
+  .casos--home .casos__palco .caso--destaque .caso__desc { font-size: 15px; }
+  .casos--home .caso__ficha { gap: 12px 40px; }
+  .casos--home .caso__ficha dt { font-size: 14px; }
+  .casos--home .caso__ficha dd { font-size: 14px; }
+}
+
+/* no hover o contorno nao muda de cor: fica so o zoom da imagem */
+.casos--home .casos__palco .caso--abre:hover { border-color: var(--borda); }
+
+/* telas estreitas de computador: texto menor para o card não crescer além da imagem */
+@media (min-width: 901px) and (max-width: 1300px) {
+  .casos--home .casos__palco .caso--destaque .caso__corpo { padding: 24px 28px 24px; }
+  .casos--home .casos__palco .caso--destaque .caso__nome { font-size: 18px; margin-bottom: 10px; }
+  .casos--home .casos__palco .caso--destaque .caso__desc { font-size: 13.5px; line-height: 1.45; margin-bottom: 14px; }
+  .casos--home .casos__setas { right: 28px; bottom: 24px; }
+}

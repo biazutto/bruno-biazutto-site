@@ -1,0 +1,65 @@
+/* ===================== /sobre ===================== */
+.sobre-topo { padding-bottom: 120px; }
+.sobre-topo .pagina-topo__titulo { max-width: 22ch; }
+.sobre-topo__botoes { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
+
+.oficios { background: var(--escuro); color: var(--branco); padding: 100px 0; }
+.oficios__inner { max-width: 1020px; }
+.oficios__titulo { font-family: var(--titulo); font-weight: 600; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.2; margin-bottom: 36px; }
+.oficios__lista { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.oficios__card { padding: 32px 38px 34px; border-radius: 18px; background: #0f0e13; border: 1px solid rgba(255, 255, 255, 0.11); }
+.oficios__icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #d9d9d9; color: var(--escuro); margin-bottom: 30px; }
+.oficios__icone svg { width: 22px; height: 22px; }
+.oficios__card h3 { font-family: var(--titulo); font-weight: 600; font-size: 20px; line-height: 1.3; margin-bottom: 14px; }
+.oficios__card p { font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.82); }
+
+.sobre-base { background: var(--claro); color: var(--texto-claro); }
+.sobre-base .servico__num, .sobre-base .link-seta { color: var(--destaque); }
+.sobre-base__grade { display: grid; grid-template-columns: 1.1fr 1fr; gap: 96px; }
+.sobre-base__titulo { font-family: var(--titulo); font-weight: 600; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.01em; margin-bottom: 40px; }
+.linha-tempo { list-style: none; border-top: 1px solid rgba(17, 17, 20, 0.12); }
+.linha-tempo li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid rgba(17, 17, 20, 0.12); font-size: 18px; line-height: 1.4; }
+.linha-tempo b { font-family: var(--titulo); font-weight: 600; color: var(--destaque); }
+.linha-tempo span { color: #3a3a44; }
+.linha-tempo li > * { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .linha-tempo li:hover > * { transform: translateX(14px); } }
+.competencias { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+.competencias li {
+  padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(17, 17, 20, 0.12); background: var(--branco); font-size: 16px; cursor: default;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .25s, border-color .25s, box-shadow .3s;
+}
+.competencias li:hover { transform: translateY(-4px); color: var(--branco); background: var(--destaque); border-color: var(--destaque); box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.7); }
+
+@media (max-width: 900px) {
+  .linha-tempo li { grid-template-columns: 110px 1fr; gap: 16px; font-size: 16px; }
+  .oficios__lista { grid-template-columns: 1fr; }
+  .oficios__titulo br { display: none; }
+  .sobre-base__grade { grid-template-columns: 1fr; gap: 64px; }
+}
+@media (max-width: 700px) {
+  .competencias { gap: 8px; }
+  .competencias li { padding: 8px 14px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .competencias li:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .linha-tempo li > * { transition: none; transform: none !important; } }
+
+/* mesmo respiro das seções de /servicos */
+.oficios, .servico.sobre-base { padding: 120px 0 140px; }
+@media (max-width: 900px) { .oficios, .servico.sobre-base { padding: 72px 0; } }
+
+/* zoom no card sob o mouse */
+.oficios__card { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .oficios__card:hover { transform: scale(1.06); } }
+
+/* ícones em repetição, cada um no seu jeito: fábrica pulsa, nota balança, cubo gira */
+.oficios__icone svg { transform-origin: 50% 50%; }
+.oficios__card:nth-child(1) svg { transform-origin: 50% 100%; animation: ic-fabrica 1.8s ease-in-out infinite; }
+.oficios__card:nth-child(2) svg { animation: ic-nota 1.6s ease-in-out infinite; }
+.oficios__card:nth-child(3) svg { animation: ic-cubo 2.8s ease-in-out infinite; }
+@keyframes ic-fabrica { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.82); } }
+@keyframes ic-nota { 0%, 100% { transform: rotate(-12deg) translateY(1px); } 50% { transform: rotate(12deg) translateY(-3px); } }
+@keyframes ic-cubo { 0% { transform: rotateY(0); } 60%, 100% { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .oficios__card:hover { transform: none; }
+  .oficios__card .oficios__icone svg { animation: none; }
+}

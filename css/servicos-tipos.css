@@ -1,0 +1,48 @@
+/* /servicos, "Sites": título no centro e um card para cada tipo, com a imagem em cima */
+.tipos { padding: 120px 0 140px; text-align: center; }
+.tipos__dentro { width: min(1062px, 90%); margin: 0 auto; }
+.tipos__titulo { font-family: var(--titulo); font-weight: 700; font-size: clamp(34px, 3.2vw, 44px); line-height: 1.1; letter-spacing: .01em; }
+.tipos__sub { margin-top: 12px; font-size: 17px; }
+.tipos__lista { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; text-align: left; }
+.tipo { border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; background: #111015; }
+.tipo__imagem { aspect-ratio: 282 / 198; margin: -1px -1px 0; border-radius: 20px; background: #35343a; overflow: hidden; }
+.tipo__imagem img { width: 100%; height: 100%; object-fit: cover; }
+.tipo__texto { padding: 44px 32px 32px; }
+.tipo h3 { font-family: var(--titulo); font-weight: 600; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.2; text-transform: uppercase; }
+.tipo p { margin-top: 16px; font-size: 16px; line-height: 1.45; font-weight: 400; color: rgba(255, 255, 255, .84); }
+
+@media (max-width: 900px) {
+  .tipos__lista { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+  .tipo__texto { padding: 28px 24px; }
+}
+
+.tipos__pontos { display: none; }
+
+/* no celular os cards viram carrossel: passa o dedo para o lado, com uma ponta do próximo à mostra */
+@media (max-width: 700px) {
+  .tipos__lista {
+    display: flex; gap: 14px; max-width: none;
+    margin-inline: -5vw; padding-inline: 5vw; scroll-padding-inline: 5vw;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .tipos__lista::-webkit-scrollbar { display: none; }
+  .tipo { flex: 0 0 82%; scroll-snap-align: start; }
+  .tipos__pontos { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+  .tipos__pontos span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .18); transition: background-color .3s; }
+  .tipos__pontos span.ativo { background: rgba(255, 255, 255, .5); }
+}
+
+/* o ícone do serviço no meio da imagem */
+.tipo__imagem { position: relative; }
+.tipo__imagem .svc__icone { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .35)); }
+.tipo__imagem .svc__icone > * { scale: 1.35; }
+
+/* com o mouse em cima, o card sobe um pouco (transform, para não brigar com o translate da entrada em surge.css) */
+@media (hover: hover) {
+  .tipo { position: relative; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .tipo:hover { transform: translateY(-10px); }
+  /* contorno por cima de tudo: a imagem cobre a borda do card */
+  .tipo::after { content: ''; position: absolute; inset: -1px; border: 1px solid var(--destaque); border-radius: 20px; opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .tipo:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .tipo:hover { transform: none; } }

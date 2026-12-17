@@ -1,0 +1,39 @@
+/* anel em volta da foto. Centro e inclinação do anel: --anel-x, --anel-y, --anel-tilt, --anel-roll */
+.orh { --anel-x: 494px; --anel-y: 345px; --anel-tilt: 18deg; --anel-roll: -4deg;
+  position: relative; width: 100%; max-width: 660px; height: calc(1040px * var(--orh-s, .6)); }
+.orh-stage { position: absolute; left: 0; top: 0; width: 920px; height: 1040px; transform: scale(var(--orh-s, .6)); transform-origin: 0 0; }
+/* a foto e o carrossel inteiros levam para /sobre/ */
+.orh-link { position: absolute; inset: 0; z-index: 3; }
+.orh-link:focus-visible { outline: 2px solid var(--lavanda); outline-offset: -4px; border-radius: 24px; }
+.orh-scene { position: absolute; inset: 0; pointer-events: none; perspective: 2400px; perspective-origin: 494px 520px; }
+.orh-world { position: absolute; inset: 0; transform-style: preserve-3d; }
+.orh-person { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform: translateZ(0); }
+.orh-ringwrap { position: absolute; left: var(--anel-x); top: var(--anel-y); width: 0; height: 0; transform-style: preserve-3d; }
+.orh-orb, .orh-spin, .orh-pnl { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.orh-orb { transform: rotateX(var(--anel-tilt)) rotateZ(var(--anel-roll)); }
+.orh-path { position: absolute; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(30, 30, 30, .18); clip-path: inset(0 0 50% 0); }
+.orh .st { position: absolute; overflow: hidden; }
+.orh .pn { position: absolute; left: 0; top: 0; border-radius: 16px; overflow: hidden; }
+.orh .pn.glass { background: linear-gradient(100deg, #efefed, #f8f8f7 42%, #e3e3e1); box-shadow: inset 0 0 0 1px #fff, inset 0 -14px 24px rgba(0, 0, 0, .04); }
+.orh .pn.dark { background: linear-gradient(90deg, #2c2c2c, #8d8d8d 65%, #d9d9d7); }
+.orh .pn .ct { position: absolute; inset: 0; transition: opacity .35s; }
+.orh .bk .pn .ct { opacity: 0; }
+.orh .bk .pn { background: #ebebe9 !important; box-shadow: none; }
+.orh .pn i { position: absolute; left: 14px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(150deg, #5a5a5e, #0b0b0f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.orh .pn i svg { width: 16px; height: 16px; }
+.orh .pn b { position: absolute; left: 55px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: #141414; line-height: 23px; white-space: nowrap; }
+.orh .pn small { position: absolute; left: 55px; font-size: 15px; color: #55555a; white-space: nowrap; }
+
+@keyframes orh-person { from { opacity: 0; transform: translateY(50px) scale(.96); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes orh-ringin { from { transform: translateY(60px) scale(.72); } to { transform: none; } }
+@keyframes orh-fade { from { opacity: 0; } to { opacity: 1; } }
+.orh:not(.viva) .orh-person, .orh:not(.viva) .st, .orh:not(.viva) .orh-path { opacity: 0; }
+.orh.viva .orh-person { animation: orh-person 1.5s cubic-bezier(.2, .8, .2, 1) .2s both; }
+.orh.viva .orh-ringwrap { animation: orh-ringin 1.8s cubic-bezier(.2, .8, .2, 1) .45s both; }
+.orh.viva .st, .orh.viva .orh-path { animation: orh-fade 1.2s ease .65s both; }
+.orh.still * { animation: none !important; }
+
+@media (max-width: 800px) {
+  .orh { width: calc(100% + 40px); margin: 0 -20px; max-width: none; }
+  .orh .vazio, .orh .pnl-vazio, .orh .orh-pnl.bk { visibility: hidden; }
+}

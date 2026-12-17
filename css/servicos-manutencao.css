@@ -1,0 +1,73 @@
+/* /servicos, bloco claro "Manutenção com IA": título à esquerda, texto à direita, antes x agora embaixo */
+.manut { padding: 120px 0 140px; }  /* mesmo respiro da seção Serviços da Home */
+.manut .container { width: min(1044px, 90%); }
+.manut__cabeca { display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 22px; align-items: center; margin: 0 8px 40px; }
+.manut__titulo { font-family: var(--titulo); font-weight: 600; font-size: clamp(32px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.01em; color: var(--destaque); }
+.manut__lead { justify-self: end; max-width: 420px; font-size: 16px; line-height: 1.25; color: var(--texto-claro); }
+.manut .antes-agora { gap: 22px; margin-bottom: 0; }
+.manut .antes, .manut .agora { border-radius: 24px; padding: 38px; }
+
+@media (max-width: 900px) {
+  .manut { padding: 72px 0; }
+  .manut__cabeca { grid-template-columns: 1fr; row-gap: 20px; margin: 0 0 32px; }
+  .manut__lead { justify-self: start; line-height: 1.45; }
+  .manut .antes-agora { grid-template-columns: minmax(0, 1fr); gap: 16px; }  /* um embaixo do outro: Antes, depois Agora */
+  .manut .antes, .manut .agora { padding: 28px; }
+  .manut .antes h3, .manut .agora h3 { line-height: 1.15; }
+}
+
+/* a conversa animada (js/conversa.js): a janela tem altura fixa e o card não muda de tamanho */
+.conversa__janela { height: 186px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+.conversa__janela .fala { flex: none; }
+.fala--voce { align-self: flex-end; }
+.fala--curta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conversa__janela .fala:nth-child(-n+2) { display: none; }          /* parada: as duas últimas */
+.conversa--viva .fala { position: relative; display: none; }
+.conversa--viva .fala.veio, .conversa--viva .fala.pensando { display: block; animation: fala-entra .45s cubic-bezier(.2, .8, .2, 1); }
+.conversa--viva .fala.saiu { display: none; }
+@keyframes fala-entra { from { opacity: 0; translate: 0 12px; } }
+.pontos { display: none; }
+.conversa--viva .fala--ia.pensando { color: transparent; background: none; border-color: transparent; }
+.fala--ia.pensando .pontos { display: flex; gap: 5px; position: absolute; left: 0; top: 0; padding: 18px 20px; border-radius: 20px; background: rgba(255, 255, 255, .1); }
+.pontos i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pontinho 1s infinite; }
+.pontos i:nth-child(2) { animation-delay: .15s; }
+.pontos i:nth-child(3) { animation-delay: .3s; }
+@keyframes pontinho { 0%, 60%, 100% { opacity: .3; translate: none; } 30% { opacity: 1; translate: 0 -4px; } }
+
+.campo { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 12px 12px 18px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05); }
+.campo p { flex: 1; min-width: 0; height: 46px; display: flex; align-items: center; overflow: hidden; font-size: 15px; }
+.campo__texto { white-space: pre; min-width: 0; overflow: hidden; direction: rtl; unicode-bidi: plaintext; text-overflow: ellipsis; }
+.campo p b { width: 1.5px; height: 18px; margin-left: 2px; background: #fff; display: none; animation: pisca .9s steps(1) infinite; }
+.campo.escrevendo p b { display: block; }
+.campo p em { font-style: normal; color: rgba(255, 255, 255, .4); }
+.campo.escrevendo p em { display: none; }
+@keyframes pisca { 50% { opacity: 0; } }
+.campo__enviar { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--destaque); transition: scale .18s, filter .18s; }
+.campo__enviar svg { width: 18px; height: 18px; }
+.campo.enviando .campo__enviar { scale: .82; filter: brightness(1.5); }
+/* menos vão entre o título e a conversa */
+.manut .agora h3 { margin-bottom: 18px; }
+.conversa__janela { height: 152px; }
+@media (max-width: 900px) { .conversa__janela { height: 200px; } }  /* no celular as falas quebram em mais linhas */
+
+/* "Antes": no mouse a frase vai para o lado e aparece o círculo com X */
+.manut .antes__lista li { position: relative; transition: padding-left .35s cubic-bezier(.2, .8, .2, 1), color .25s; }
+.manut .antes__lista li::before {
+  content: ''; position: absolute; left: 0; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: #e5484d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 14px no-repeat;
+  opacity: 0; scale: .4; transition: opacity .25s, scale .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+@media (hover: hover) {
+  .manut .antes__lista li:hover { padding-left: 34px; color: var(--texto-claro); }
+  .manut .antes__lista li:hover::before { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .manut .antes__lista li, .manut .antes__lista li::before { transition: none; } }
+
+/* tags do "Antes": sempre riscadas; no mouse o risco se desenha de novo */
+@media (hover: hover) {
+  .manut .paineis span { position: relative; text-decoration: none; cursor: default; }
+  .manut .paineis span::after { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 1.5px; background: currentColor; transform-origin: 0 50%; }
+  .manut .paineis span:hover::after { animation: riscar .45s cubic-bezier(.6, 0, .3, 1); }
+}
+@keyframes riscar { from { scale: 0 1; } }
+@media (prefers-reduced-motion: reduce) { .manut .paineis span:hover::after { animation: none; } }

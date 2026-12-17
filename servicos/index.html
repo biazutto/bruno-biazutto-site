@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços — Bruno Biazutto</title>
+  <meta name="description" content="Sites que você atualiza conversando, e sistemas que se adaptam ao seu jeito de trabalhar.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=89">
+  <link rel="stylesheet" href="../css/servicos-home.css?v=11">
+  <link rel="stylesheet" href="../css/servicos-abertura.css?v=9">
+  <link rel="stylesheet" href="../css/servicos-manutencao.css?v=13">
+  <link rel="stylesheet" href="../css/servicos-tipos.css?v=8">
+  <link rel="stylesheet" href="../css/servicos-sistemas.css?v=18">
+  <link rel="stylesheet" href="../css/agente.css?v=4">
+  <link rel="stylesheet" href="../css/titulos.css?v=1">
+  <link rel="stylesheet" href="../css/surge.css?v=1">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="../" class="logo" aria-label="Bruno Biazutto"><img src="../img/LOGO%20BRUNO%20WHITE.png?v=1" alt="Bruno Biazutto" width="197" height="22"></a>
+      <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <nav class="menu" id="menu">
+        <a href="../sobre/">Sobre</a>
+        <a href="../projetos/">Projetos</a>
+        <a href="../servicos/" aria-current="page">Serviços</a>
+        <a href="../contato/" class="menu__cta"><span>Fale comigo</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABERTURA: título à esquerda e os cards da Home em carrossel -->
+    <section class="abre-svc" aria-labelledby="abre-titulo">
+      <div class="abre-svc__texto">
+        <h1 class="secao__titulo" id="abre-titulo">Serviços</h1>
+        <p>Por trás de uma história, alguém que entende o que seu negócio precisa.</p>
+      </div>
+      <div class="abre-svc__lado">
+        <ul class="carrossel-svc">
+          <li>
+            <a class="svc" href="#manutencao">
+              <span class="svc__icone svc__icone--ia"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="16" opacity=".15"/><circle class="i-gira" cx="20" cy="20" r="16" stroke-linecap="round" stroke-dasharray="25 100.5"/><path class="i-brilho" fill="currentColor" stroke="none" d="M20 11l2.2 6.8L29 20l-6.8 2.2L20 29l-2.2-6.8L11 20l6.8-2.2z"/></svg></span>
+              <span class="svc__nome">Manutenção<br>com IA</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="#sites">
+              <span class="svc__icone svc__icone--lp"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" opacity=".35"/><rect class="i-escreve" x="12.5" y="9" width="15" height="3" rx="1.5" fill="currentColor" stroke="none"/><rect class="i-escreve i-escreve--2" x="12.5" y="15" width="10" height="3" rx="1.5" fill="currentColor" stroke="none"/><rect class="i-cta" x="12.5" y="25" width="15" height="6" rx="3" fill="currentColor" stroke="none"/></svg></span>
+              <span class="svc__nome">Landing<br>Pages</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="#sites">
+              <span class="svc__icone svc__icone--inst"><span class="i-janela" aria-hidden="true"><span class="i-topo"><i></i><i></i><i></i></span><span class="i-osso i-osso--t"></span><span class="i-osso"></span><span class="i-osso i-osso--c"></span></span></span>
+              <span class="svc__nome">Sites<br>Institucionais</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="#sites">
+              <span class="svc__icone svc__icone--loja"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sacola"><path d="M8 14h24l-1.6 20.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8z"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/></g><rect class="i-item" x="16.5" y="2" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg></span>
+              <span class="svc__nome">Vitrine<br>de Produtos</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="#sistemas">
+              <span class="svc__icone svc__icone--ok"><span class="i-ok" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="16" opacity=".15"/><circle class="ld-arco" cx="20" cy="20" r="16" stroke-linecap="round"/></svg><svg class="ld-check" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M13 20.5l5 5 9-10"/></svg></span></span>
+              <span class="svc__nome">Portal<br>de Aprovação</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MANUTENÇÃO COM IA (bloco claro) -->
+    <section class="servico servico--claro manut" id="manutencao">
+      <div class="container">
+        <div class="manut__cabeca">
+          <h2 class="manut__titulo">Manutenção<br>com IA</h2>
+          <p class="manut__lead">Entrego o site e um treinamento para você mesmo fazer a manutenção com IA. Antes era preciso aprender um painel; agora basta uma conversa.</p>
+        </div>
+
+        <div class="antes-agora">
+          <div class="antes">
+            <p class="antes-agora__rotulo">Antes</p>
+            <h3>Aprender um painel</h3>
+            <div class="paineis" aria-hidden="true">
+              <span>WordPress</span><span>Wix</span><span>Nuvemshop</span><span>Shopify</span>
+            </div>
+            <ul class="antes__lista">
+              <li>Menus e configurações</li>
+              <li>Tutoriais para cada ajuste</li>
+              <li>Depender de alguém para mudar algo</li>
+            </ul>
+          </div>
+          <div class="agora">
+            <p class="antes-agora__rotulo">Agora</p>
+            <h3>Uma conversa</h3>
+            <div class="conversa" aria-label="Exemplo de conversa">
+              <div class="conversa__janela">
+                <p class="fala fala--voce">Inclua uma casa em Guarulhos</p>
+                <p class="fala fala--ia">Me fale a descrição do imóvel e me envie as imagens.</p>
+                <p class="fala fala--voce fala--curta">Sobrado com 3 quartos, sala ampla, quintal e 2 vagas de garagem…</p>
+                <p class="fala fala--ia">Pronto! A casa já está na vitrine, com as fotos, o preço e o código de referência.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SITES: os três tipos -->
+    <section class="tipos" id="sites" aria-labelledby="tipos-titulo">
+      <div class="tipos__dentro">
+        <h2 class="tipos__titulo" id="tipos-titulo">Sites</h2>
+        <p class="tipos__sub">Seu negócio atualizado no digital.</p>
+        <ul class="tipos__lista">
+          <li class="tipo">
+            <div class="tipo__imagem"><img src="../img/projetos/Landing%20Pages.jpg?v=1" alt="" width="339" height="238" loading="lazy"><span class="svc__icone svc__icone--lp"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" opacity=".35"/><rect class="i-escreve" x="12.5" y="9" width="15" height="3" rx="1.5" fill="currentColor" stroke="none"/><rect class="i-escreve i-escreve--2" x="12.5" y="15" width="10" height="3" rx="1.5" fill="currentColor" stroke="none"/><rect class="i-cta" x="12.5" y="25" width="15" height="6" rx="3" fill="currentColor" stroke="none"/></svg></span></div>
+            <div class="tipo__texto">
+              <h3>Landing Pages</h3>
+              <p>Uma página única com um só objetivo: fazer o visitante agir, seja chamar no WhatsApp, pedir orçamento ou comprar. É a ideal pra divulgar um serviço, um produto ou uma campanha.</p>
+            </div>
+          </li>
+          <li class="tipo">
+            <div class="tipo__imagem"><img src="../img/projetos/sites%20institucionais.jpg?v=1" alt="" width="339" height="238" loading="lazy"><span class="svc__icone svc__icone--inst"><span class="i-janela" aria-hidden="true"><span class="i-topo"><i></i><i></i><i></i></span><span class="i-osso i-osso--t"></span><span class="i-osso"></span><span class="i-osso i-osso--c"></span></span></span></div>
+            <div class="tipo__texto">
+              <h3>Sites Institucionais</h3>
+              <p>É o endereço digital da sua empresa. Mostra quem você é, o que faz, onde está e como falar com você, e passa confiança pra quem te pesquisa antes de fechar negócio.</p>
+            </div>
+          </li>
+          <li class="tipo">
+            <div class="tipo__imagem"><img src="../img/projetos/Vitrine%20de%20produtos.jpg?v=1" alt="" width="339" height="238" loading="lazy"><span class="svc__icone svc__icone--loja"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sacola"><path d="M8 14h24l-1.6 20.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8z"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/></g><rect class="i-item" x="16.5" y="2" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg></span></div>
+            <div class="tipo__texto">
+              <h3>Vitrine de Produtos</h3>
+              <p>Seus produtos organizados como numa loja, com fotos e detalhes. O cliente escolhe, monta a lista e finaliza o pedido direto no seu WhatsApp, sem taxa de marketplace.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SISTEMAS (bloco claro, com duas abas) -->
+    <section class="sis" id="sistemas" aria-labelledby="sis-titulo">
+      <div class="sis__dentro">
+        <h2 class="sis__titulo" id="sis-titulo">Sistemas</h2>
+        <div class="sis__abas" role="tablist" aria-label="Tipos de sistema">
+          <button type="button" role="tab" id="aba-pronto" aria-controls="painel-pronto" aria-selected="true">Sistema Pronto</button>
+          <button type="button" role="tab" id="aba-medida" aria-controls="painel-medida" aria-selected="false" tabindex="-1">Sistema Sob Medida</button>
+        </div>
+        <div class="painel sistema-card sistema-card--pronto" id="painel-pronto" role="tabpanel" aria-labelledby="aba-pronto">
+          <div class="sistema-card__produto">
+            <span class="sistema-card__selo">Pronto pra usar</span>
+            <h3 class="sistema-card__titulo">Portal de Aprovação</h3>
+            <p class="sistema-card__apoio">Conteúdos aprovados em um só lugar.</p>
+            <p class="sistema-card__texto">Um portal onde você envia e o cliente aprova. Você sobe o conteúdo e o cliente acessa para revisar, aprovar ou pedir ajuste com um clique.<br>Histórico de versões e comentários de cada cliente. Registro de quem aprovou e quando. Organização por cliente e por campanha com dashboard. Um sistema que se paga sozinho.</p>
+          </div>
+          <div class="sistema-card__passos">
+            <ol class="passos">
+              <li class="passo"><span class="passo__numero">01</span><div><strong class="passo__titulo">Você envia o conteúdo</strong><span class="passo__desc">de vídeo, imagem ou roteiro.</span></div></li>
+              <li class="passo"><span class="passo__numero">02</span><div><strong class="passo__titulo">O cliente faz a revisão</strong><span class="passo__desc">aprova ou pede ajuste.</span></div></li>
+              <li class="passo"><span class="passo__numero">03</span><div><strong class="passo__titulo">Você atualiza</strong><span class="passo__desc">o conteúdo com as alterações.</span></div></li>
+              <li class="passo"><span class="passo__numero">04</span><div><strong class="passo__titulo">Tudo fica registrado</strong><span class="passo__desc">com data e hora.</span></div></li>
+            </ol>
+            <a class="sistema-card__cta" href="#contato">Quero saber mais</a>
+          </div>
+        </div>
+        <div class="painel sistema-card" id="painel-medida" role="tabpanel" aria-labelledby="aba-medida" hidden>
+          <div class="sistema-card__produto">
+            <span class="sistema-card__selo">Feito pro seu processo</span>
+            <h3 class="sistema-card__titulo">Sistema Sob Medida</h3>
+            <p class="sistema-card__apoio">Seu processo, do seu jeito.</p>
+            <p class="sistema-card__texto">Se alguma parte do seu negócio ainda roda em planilha, papel ou mensagem perdida no WhatsApp, ela pode virar um sistema simples. Eu entendo como você trabalha hoje e crio uma ferramenta feita pro seu processo, como pedidos e encomendas, cadastros, aprovações ou área do cliente com login. Funciona no computador e no celular.</p>
+          </div>
+          <div class="sistema-card__passos">
+            <ol class="passos">
+              <li class="passo"><span class="passo__numero">01</span><div><strong class="passo__titulo">Você me conta o processo</strong><span class="passo__desc">como funciona hoje.</span></div></li>
+              <li class="passo"><span class="passo__numero">02</span><div><strong class="passo__titulo">Eu desenho a solução</strong><span class="passo__desc">telas e fluxo pra você aprovar antes.</span></div></li>
+              <li class="passo"><span class="passo__numero">03</span><div><strong class="passo__titulo">Construo e testo</strong><span class="passo__desc">com o seu jeito de trabalhar.</span></div></li>
+              <li class="passo"><span class="passo__numero">04</span><div><strong class="passo__titulo">Entrego funcionando</strong><span class="passo__desc">no ar e com suporte.</span></div></li>
+            </ol>
+            <a class="sistema-card__cta" href="#contato">Quero saber mais</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tarja" id="ferramentas" aria-label="Ferramentas">
+      <div class="tarja__trilho">
+        <ul class="tarja__lista">
+          <li><img src="../img/logos/logo-adobe.png?v=2" alt="Adobe" width="162" height="48"></li><li><img src="../img/logos/logo-figma.png?v=2" alt="Figma" width="162" height="48"></li><li><img src="../img/logos/logo-github.png?v=2" alt="GitHub" width="162" height="48"></li><li><img src="../img/logos/logo-claude.png?v=2" alt="Claude" width="162" height="48"></li><li><img src="../img/logos/logo-claude-code.png?v=2" alt="Claude Code" width="162" height="48"></li><li><img src="../img/logos/logo-hostinger.png?v=2" alt="Hostinger" width="162" height="48"></li><li><img src="../img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
+        </ul>
+        <ul class="tarja__lista" aria-hidden="true">
+          <li><img src="../img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="../img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="agente" aria-labelledby="agente-titulo">
+      <canvas class="agente__canvas" aria-hidden="true"></canvas>
+      <div class="agente__palco">
+        <div class="agente__texto">
+          <h2 class="agente__titulo" id="agente-titulo">Vamos tirar sua ideia do papel?</h2>
+          <div class="agente__botoes">
+            <a href="../contato/" class="menu__cta agente__cta"><span>Fale comigo</span></a>
+          </div>
+        </div>
+        <div class="agente__figura" aria-hidden="true"></div>
+      </div>
+      <span class="revela__ancora" id="contato"></span>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__cartao">
+      <div class="rodape__colunas">
+        <div class="rodape__coluna">
+          <p class="rodape__rotulo">Bruno Biazutto</p>
+          <p>Product designer<br>↳ UI/UX e IA aplicada<br>Sites — Sistemas</p>
+        </div>
+        <nav class="rodape__coluna" aria-label="Navegação do rodapé">
+          <p class="rodape__rotulo">Navegação</p>
+          <ul class="rodape__links rodape__links--grade">
+            <li><a href="../">Home</a></li>
+            <li><a href="../sobre/">Sobre</a></li>
+            <li><a href="../projetos/">Projetos</a></li>
+            <li><a href="../servicos/">Serviços</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="rodape__coluna rodape__coluna--fim">
+          <p class="rodape__rotulo">Siga</p>
+          <ul class="rodape__links rodape__links--linha">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Behance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="rodape__assinatura" aria-hidden="true"><span style="--i:0">b</span><span style="--i:1">i</span><span style="--i:2">a</span><span style="--i:3">z</span><span style="--i:4">u</span><span style="--i:5">t</span><span style="--i:6">t</span><span style="--i:7">o</span></p>
+
+      <div class="rodape__barra">
+        <span class="rodape__copy">©2026 Bruno Biazutto</span>
+        <span class="rodape__site">Product design, UI/UX e IA aplicada</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/topo.js?v=5"></script>
+  <script src="../js/servicos-carrossel.js?v=3"></script>
+  <script src="../js/abertura-luz.js?v=1"></script>
+  <script src="../js/rodape.js?v=3"></script>
+  <script src="../js/liquido.js?v=2"></script>
+  <script src="../js/agente.js?v=2"></script>
+  <script src="../js/servicos-abas.js?v=3"></script>
+  <script src="../js/conversa.js?v=4"></script>
+  <script src="../js/surge.js?v=8"></script>
+  <script src="../js/servicos-pontos.js?v=1"></script>
+
+</body>
+</html>

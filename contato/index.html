@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Fale comigo — Bruno Biazutto</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=89">
+  <link rel="stylesheet" href="../css/contato.css?v=6">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="../" class="logo" aria-label="Bruno Biazutto"><img src="../img/LOGO%20BRUNO%20WHITE.png?v=1" alt="Bruno Biazutto" width="197" height="22"></a>
+      <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <nav class="menu" id="menu">
+        <a href="../sobre/">Sobre</a>
+        <a href="../projetos/">Projetos</a>
+        <a href="../servicos/">Serviços</a>
+        <a href="../contato/" class="menu__cta" aria-current="page"><span>Fale comigo</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="assunto">
+    <div class="assunto__dentro">
+      <h1 class="assunto__titulo">Qual o assunto?</h1>
+      <p class="assunto__sub" id="assunto-dica">Selecione um assunto ou mais.</p>
+      <form id="assunto-form" novalidate>
+        <fieldset class="assunto__campo" aria-describedby="assunto-dica">
+          <legend>Assuntos</legend>
+          <button type="button" class="assunto__gatilho" aria-expanded="false" aria-controls="assunto-lista"><span>Selecione o assunto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="assunto__lista" id="assunto-lista" hidden>
+            <label><input type="checkbox" name="assunto" value="Manutenção com IA"><span><strong>Manutenção com IA</strong></span></label>
+            <label><input type="checkbox" name="assunto" value="Landing Page"><span><strong>Landing Page</strong></span></label>
+            <label><input type="checkbox" name="assunto" value="Site Institucional"><span><strong>Site Institucional</strong></span></label>
+            <label><input type="checkbox" name="assunto" value="Vitrine de Produtos"><span><strong>Vitrine de Produtos</strong></span></label>
+            <label><input type="checkbox" name="assunto" value="Portal de Aprovação"><span><strong>Portal de Aprovação</strong></span></label>
+            <label><input type="checkbox" name="assunto" value="Sistema Sob Medida"><span><strong>Sistema Sob Medida</strong></span></label>
+            <label><input type="checkbox" name="assunto" value="Falar com o Bruno"><span><strong>Falar com o Bruno</strong></span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="menu__cta assunto__enviar"><span>Enviar mensagem</span></button>
+        <p class="assunto__aviso" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/topo.js?v=3"></script>
+  <script src="../js/assunto.js?v=3"></script>
+
+</body>
+</html>

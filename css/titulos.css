@@ -1,0 +1,5 @@
+/* Padrão dos títulos de seção em /servicos e /sobre (a abertura de cada página fica de fora) */
+main h2:not(#x) {
+  font-family: var(--titulo); font-weight: 600; font-size: clamp(30px, 3.06vw, 44px);
+  line-height: 1.12; letter-spacing: -.01em;
+}

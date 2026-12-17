@@ -1,0 +1,105 @@
+/* ===================== /projetos: carrossel de cases (card grande + miniaturas + pontos) ===================== */
+.casos { padding: 72px 0 140px; }
+.casos__palco { max-width: 1120px; margin: 0 auto; position: relative; }
+.casos__slide { display: none; }
+.casos__slide.ativo { display: block; animation: casos-entra .55s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes casos-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* card em destaque (um projeto por vez) */
+.casos__palco .caso--destaque { position: relative; grid-template-columns: 1.15fr 1fr; margin-bottom: 0; }
+.casos__palco .caso--destaque .caso__visual { min-height: 0; aspect-ratio: 5 / 4; }  /* imagem do card sempre 1200 × 960 (5:4), só muda de tamanho */
+.casos__palco .caso--destaque .caso__corpo { padding: 52px 48px; }
+.casos__palco .caso--destaque .caso__nome { font-size: clamp(30px, 3.1vw, 44px); }
+.casos__palco .caso--destaque .caso__desc { font-size: 19px; }
+.casos__palco .caso--destaque .caso__tags { margin-bottom: 28px; }
+.casos__palco .caso:hover { transform: none; }
+.casos__palco .case-painel.aberto { margin-top: 28px; }
+.casos__palco .case-painel.aberto + * { margin-top: 0; }
+
+/* setas no canto do card */
+.casos__setas { position: absolute; right: 32px; bottom: 32px; display: flex; gap: 10px; z-index: 3; }
+.casos__seta {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05); color: var(--branco);
+  transition: transform .25s, background .25s, border-color .25s;
+}
+.casos__seta svg { width: 20px; height: 20px; }
+.casos__seta--prox { background: var(--lavanda); border-color: var(--lavanda); color: var(--escuro); }
+.casos__seta:hover { transform: scale(1.08); }
+.casos__seta--ant:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* miniaturas: seis por página, de ponta a ponta da tela */
+.casos__tira { margin: 64px 24px 0; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.casos__tira.arrastando { cursor: grabbing; }
+.casos__tira.arrastando .casos__mini { pointer-events: none; }
+.casos__mini img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+.casos__trilho { position: relative; display: flex; gap: 14px; padding: 8px 0; transition: transform .7s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.casos__mini {
+  position: relative; flex: 0 0 calc((100% - 5 * 14px) / 6); aspect-ratio: 16 / 9; padding: 0; border-radius: 20px; overflow: hidden; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.12); background: #14141a; color: var(--branco);
+  opacity: .7; transition: opacity .3s, border-color .3s, transform .3s;
+}
+.casos__mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.casos__mini:hover { opacity: 1; transform: translateY(-3px); }
+.casos__mini.ativo { opacity: 1; border-color: var(--lavanda); }
+.casos__mini--a { background: radial-gradient(80% 70% at 50% 100%, rgba(79, 70, 229, 0.45), transparent 70%), linear-gradient(160deg, #1b1840, #0f0f1a); }
+.casos__mini--b { background: radial-gradient(80% 70% at 50% 100%, rgba(129, 140, 248, 0.32), transparent 70%), linear-gradient(160deg, #231a3d, #12101c); }
+.casos__mini--c { background: radial-gradient(80% 70% at 50% 100%, rgba(79, 70, 229, 0.35), transparent 70%), linear-gradient(160deg, #16203d, #0e1018); }
+.casos__mini--d { background: radial-gradient(80% 70% at 50% 100%, rgba(129, 140, 248, 0.25), transparent 70%), linear-gradient(160deg, #1d1b2e, #0d0d14); }
+.casos__mini-vazio { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+
+/* pontos = páginas de miniaturas */
+.casos__pontos { display: flex; justify-content: center; gap: 8px; margin-top: 26px; }
+.casos__ponto { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.28); cursor: pointer; transition: width .35s, background .35s; }
+.casos__ponto.ativo { width: 24px; background: var(--lavanda); }
+
+@media (max-width: 900px) {
+  .casos { padding-top: 48px; }
+  .casos__palco .caso--destaque { grid-template-columns: 1fr; }
+  .casos__palco .caso--destaque .caso__visual { min-height: 0; aspect-ratio: 5 / 4; }
+  .casos__palco .caso--destaque .caso__corpo { padding: 28px 24px 84px; }
+  .casos__setas { right: 20px; bottom: 20px; }
+  .casos__mini { flex-basis: calc((100% - 14px) / 2); border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casos__slide.ativo { animation: none; }
+  .casos__trilho { transition: none; }
+}
+
+/* tags do card (Produto, UI/UX, Sistema...): sobem e acendem em azul ao passar o mouse */
+.casos__palco .caso__tags li {
+  cursor: default;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .25s, border-color .25s, color .25s, box-shadow .3s;
+}
+.casos__palco .caso__tags li:hover {
+  transform: translateY(-4px); background: var(--destaque); border-color: var(--destaque); color: var(--branco);
+  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .casos__palco .caso__tags li:hover { transform: none; }
+}
+
+/* com uma pagina so de miniaturas, o ponto sozinho nao aparece */
+.casos__pontos[hidden] { display: none; }
+
+/* Home: miniaturas animadas (js/arco.js); os botoes originais ficam so para teclado e leitor de tela */
+.casos__arco { position: relative; width: 100%; margin-top: 24px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.casos__arco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.casos.tem-arco .casos__tira { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.casos.tem-arco .casos__pontos { display: none; }
+
+/* Card do projeto: a imagem fica SEMPRE em 5:4 (1200 × 960). A altura do card sai da largura dele
+   (100cqw × fração da coluna da imagem × 0.8) e cresce só se o texto não couber. */
+.casos__slide { container-type: inline-size; }
+@media (min-width: 901px) {
+  .casos__palco .caso--destaque { grid-template-rows: minmax(calc(100cqw * 0.4279), auto); }
+  .casos--home .casos__palco .caso--destaque { grid-template-rows: minmax(calc(100cqw * 0.4068), auto); }
+}
+
+/* arrastar com o dedo (js/casos.js): a página segue rolando na vertical, o lado fica com o carrossel */
+.casos__carrossel { overflow-x: clip; }
+.casos__palco .caso--destaque { touch-action: pan-y pinch-zoom; }
+.casos__slide.ativo.vem-direita { animation: casos-vem-direita .4s cubic-bezier(.22, 1, .36, 1) both; }
+.casos__slide.ativo.vem-esquerda { animation: casos-vem-esquerda .4s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes casos-vem-direita { from { opacity: 0; transform: translateX(80px); } }
+@keyframes casos-vem-esquerda { from { opacity: 0; transform: translateX(-80px); } }

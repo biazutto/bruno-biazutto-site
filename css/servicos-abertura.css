@@ -1,0 +1,42 @@
+/* /servicos, abertura: título à esquerda e os cinco cards da Home num carrossel que sangra à direita */
+.abre-svc {
+  min-height: 719px; display: grid; align-content: center;
+  grid-template-columns: minmax(0, clamp(260px, 22vw, 348px)) minmax(0, 1fr);
+  padding: 0 0 0 max(5vw, calc((100% - 1062px) / 2));
+}
+.abre-svc__texto { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-right: 32px; border-right: 1px solid var(--borda); }
+.abre-svc__texto p { margin-top: 24px; max-width: 30ch; font-size: 16px; line-height: 1.5; color: var(--cinza); }
+.abre-svc__lado { min-width: 0; padding-left: 20px; }
+
+.abre-svc__lado { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 20px, #000 76px); mask-image: linear-gradient(90deg, transparent 20px, #000 76px); }
+.carrossel-svc { list-style: none; margin: 0; padding: 16px 0; display: flex; width: max-content; }
+.carrossel-svc.gira { animation: carrossel-svc var(--tempo) linear infinite; }
+.carrossel-svc:hover { animation-play-state: paused; }
+@keyframes carrossel-svc { to { transform: translateX(calc(-1 * var(--passo))); } }
+/* navegando pelo teclado, para de girar e a faixa passa a rolar até o card em foco */
+.abre-svc__lado:has(:focus-visible) { overflow-x: auto; }
+.abre-svc__lado:has(:focus-visible) .carrossel-svc { animation: none; }
+.carrossel-svc li { flex: 0 0 clamp(180px, 11.6vw, 222px); margin-right: 10px; }
+.carrossel-svc .svc { background: #121216; border: 1px solid var(--borda); transition: border-color .3s, background .3s; -webkit-user-drag: none; }
+.carrossel-svc .svc:hover, .carrossel-svc .svc:focus-visible { transform: none; box-shadow: none; background: #191920; border-color: rgba(129, 140, 248, .5); }
+
+@media (max-width: 900px) {
+  .abre-svc { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 120px 0 64px 5vw; }
+  .abre-svc__texto { border-right: 0; padding-right: 5vw; }
+  .abre-svc__lado { padding: 24px 0 0; }
+  .carrossel-svc li { flex-basis: 46vw; }
+}
+
+/* ícones maiores, na proporção do layout */
+.carrossel-svc .svc__icone > * { scale: 1.45; }
+
+/* luz que segue o cursor (js/abertura-luz.js): brilho no fundo da abertura; o reflexo e o contorno dos cards vêm de servicos-home.css */
+.abre-svc { position: relative; overflow: hidden; isolation: isolate; }
+.abre-svc::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(99, 91, 255, .34), transparent 70%);
+  opacity: 0; transition: opacity .4s;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent 96%);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent 96%);
+}
+.abre-svc.is-luz::before, .abre-svc.is-luz .svc::before, .abre-svc.is-luz .svc::after { opacity: 1; }

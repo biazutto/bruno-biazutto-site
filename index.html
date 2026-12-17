@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruno Biazutto — Product designer, UI/UX e IA aplicada</title>
+  <meta name="description" content="Product designer: penso o produto, desenho a experiência em UI/UX e aplico IA para construir soluções que vendem.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=89">
+  <link rel="stylesheet" href="css/vitrine-grade.css?v=21">
+  <link rel="stylesheet" href="css/carrossel.css?v=103">
+  <link rel="stylesheet" href="css/esfera.css?v=8">
+  <link rel="stylesheet" href="css/notebook.css?v=6">
+  <link rel="stylesheet" href="css/oficio.css?v=24">
+  <link rel="stylesheet" href="css/anel.css?v=2">
+  <link rel="stylesheet" href="css/servicos-home.css?v=11">
+  <link rel="stylesheet" href="css/revela.css?v=8">
+  <link rel="stylesheet" href="css/surge.css?v=1">
+  <link rel="stylesheet" href="css/agente.css?v=4">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="./" class="logo" aria-label="Bruno Biazutto"><img src="img/LOGO%20BRUNO%20WHITE.png?v=1" alt="Bruno Biazutto" width="197" height="22"></a>
+      <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <nav class="menu" id="menu">
+        <a href="sobre/">Sobre</a>
+        <a href="projetos/">Projetos</a>
+        <a href="servicos/">Serviços</a>
+        <a href="contato/" class="menu__cta"><span>Fale comigo</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO — ESFERA DE PROJETOS -->
+    <section class="esfera" aria-labelledby="esfera-titulo" data-telas="img/esfera/01.webp?v=2 img/esfera/02.webp?v=2 img/esfera/03.webp?v=2 img/esfera/04.webp?v=2 img/esfera/05.webp?v=2 img/esfera/06.webp?v=2 img/esfera/07.webp?v=2 img/esfera/08.webp?v=2 img/esfera/09.webp?v=2 img/esfera/10.webp?v=2 img/esfera/11.webp?v=2 img/esfera/12.webp?v=2 img/esfera/13.webp?v=2 img/esfera/14.webp?v=2">
+      <div class="esfera__campo" aria-hidden="true"><div class="esfera__centro"></div></div>
+      <div class="esfera__texto">
+        <h1 class="esfera__titulo" id="esfera-titulo">SEJA BEM VINDO</h1>
+        <a class="esfera__botao" href="#oficio">
+          <canvas class="esfera__luz" aria-hidden="true"></canvas>
+          <img class="esfera__avatar" src="img/bruno-avatar.webp?v=3" alt="" width="320" height="320">
+          <span class="esfera__rotulos">
+            <span class="esfera__rotulo"><span class="esfera__ponto" aria-hidden="true"></span>Bruno Biazutto</span>
+            <span class="esfera__sub">PRODUCT DESIGNER • UI/UX • IA APLICADA</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- DO PRODUTO AO PÚBLICO -->
+    <section class="oficio" id="oficio" aria-labelledby="oficio-titulo">
+      <div class="oficio__grade">
+        <div class="oficio__foto">
+          <div class="orh">
+            <a class="orh-link" href="sobre/" aria-label="Sobre Bruno Biazutto"></a>
+            <div class="orh-stage">
+              <div class="orh-scene">
+                <div class="orh-world">
+                  <img class="orh-person" src="img/bruno.webp" alt="Bruno Biazutto" width="899" height="946">
+                  <div class="orh-ringwrap"><div class="orh-orb"><div class="orh-spin"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="oficio__texto">
+          <p class="oficio__selo">Product designer • UI/UX • IA aplicada</p>
+          <p class="oficio__desc">Do produto ao público: entendo o negócio, olho para o processo e a entrega, transformo isso em algo palpável, desenhando a experiência, a forma de vender e as peças que levam a solução até quem compra.</p>
+          <h2 class="oficio__titulo" id="oficio-titulo">Cada lugar por onde passei ensinou uma parte do ofício.</h2>
+          <details class="oficio__item" name="oficio" open>
+            <summary>Indústria</summary>
+            <p>Visão de processos em escala num grupo com duas grandes empresas.</p>
+          </details>
+          <details class="oficio__item" name="oficio">
+            <summary>Produto e tecnologia</summary>
+            <p>Criação de produto, posicionamento e estratégia de comercialização.</p>
+          </details>
+          <details class="oficio__item" name="oficio">
+            <summary>Produtora musical</summary>
+            <p>Marketing ao lado de artistas, influencers e personalidades de TV.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS: VITRINE EM TELA CHEIA (gruda na tela e passa os projetos conforme a rolagem) -->
+    <section class="grade-projetos" aria-labelledby="vitrine-titulo">
+      <div class="container">
+        <div class="grade-projetos__cabeca">
+          <h2 class="secao__titulo" id="vitrine-titulo">Últimos Projetos</h2>
+        </div>
+      </div>
+
+      <div class="casos casos--home">
+      <div class="casos__carrossel" data-carrossel>
+        <div class="container">
+          <div class="casos__palco">
+          <div class="casos__slide ativo" data-id="reobote-imoveis">
+            <article class="caso caso--destaque caso--abre" id="reobote-imoveis">
+              <div class="caso__visual caso__visual--b">
+                <video class="caso__foto" src="img/cases/reobote-video.mp4?v=1" poster="img/cases/capa-reobote.webp?v=3" aria-label="Rolagem do site da Reobote Imóveis no notebook" width="1200" height="960" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="caso__corpo">
+                <h3 class="caso__nome">Reobote Imóveis</h3>
+                <p class="caso__desc">A Reobote vende, aluga e administra imóveis em Guarulhos. O atendimento acontecia por telefone e redes sociais, e faltava um lugar para centralizar as informações onde o cliente pudesse ver os imóveis e chamar o responsável.</p>
+                <dl class="caso__ficha"><div><dt>Cliente</dt><dd>Reobote Imóveis</dd></div><div><dt>Entrega</dt><dd>Vitrine</dd></div></dl>
+                <a class="caso__abrir" href="projetos/#reobote-imoveis"><span class="caso__abrir-texto">ver case completo</span><span class="caso__abrir-icone" aria-hidden="true"></span></a>
+              </div>
+              <div class="casos__setas">
+                <button class="casos__seta casos__seta--ant" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="casos__seta casos__seta--prox" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </article>
+          </div>
+          <div class="casos__slide" data-id="reobote-manutencao-ia">
+            <article class="caso caso--destaque caso--abre" id="reobote-manutencao-ia">
+              <div class="caso__visual caso__visual--b">
+                <video class="caso__foto" src="img/cases/manutencao-ia-video.mp4?v=2" poster="img/cases/capa-manutencao-ia.webp?v=3" aria-label="Slides do treinamento de manutenção com IA passando no notebook" width="1200" height="960" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="caso__corpo">
+                <h3 class="caso__nome">Manutenção com IA</h3>
+                <p class="caso__desc">A Reobote precisava mexer na vitrine toda semana: incluir imóveis novos, tirar os vendidos, trocar fotos e preços. Se cada mudança passasse por mim, o site ficaria desatualizado entre um pedido e outro. E a equipe não precisava aprender código para isso.</p>
+                <dl class="caso__ficha"><div><dt>Cliente</dt><dd>Reobote Imóveis</dd></div><div><dt>Entrega</dt><dd>Manutenção com IA</dd></div></dl>
+                <a class="caso__abrir" href="projetos/#reobote-manutencao-ia"><span class="caso__abrir-texto">ver case completo</span><span class="caso__abrir-icone" aria-hidden="true"></span></a>
+              </div>
+              <div class="casos__setas">
+                <button class="casos__seta casos__seta--ant" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="casos__seta casos__seta--prox" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </article>
+          </div>
+          <div class="casos__slide" data-id="3g-marketing">
+            <article class="caso caso--destaque caso--abre" id="3g-marketing">
+              <div class="caso__visual caso__visual--b">
+                <video class="caso__foto" src="img/cases/3g-video.mp4?v=1" poster="img/cases/capa-3g.webp?v=2" aria-label="Rolagem do site da 3G Marketing no notebook" width="1200" height="960" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="caso__corpo">
+                <h3 class="caso__nome">3G Marketing</h3>
+                <p class="caso__desc">A 3G Marketing cuida de redes sociais, anúncios e estratégia para pequenas empresas. O site precisava explicar isso em poucos segundos e convencer o dono do negócio de que vale a pena começar agora.</p>
+                <dl class="caso__ficha"><div><dt>Cliente</dt><dd>3G Marketing</dd></div><div><dt>Entrega</dt><dd>Landing page</dd></div></dl>
+                <a class="caso__abrir" href="projetos/#3g-marketing"><span class="caso__abrir-texto">ver case completo</span><span class="caso__abrir-icone" aria-hidden="true"></span></a>
+              </div>
+              <div class="casos__setas">
+                <button class="casos__seta casos__seta--ant" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="casos__seta casos__seta--prox" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </article>
+          </div>
+          <div class="casos__slide" data-id="portal-do-cliente">
+            <article class="caso caso--destaque caso--abre" id="portal-do-cliente">
+              <div class="caso__visual caso__visual--b">
+                <video class="caso__foto" src="img/cases/portal-video.mp4?v=1" poster="img/cases/capa-portal.webp?v=2" aria-label="Navegação pelo Portal do cliente no celular" width="1200" height="960" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="caso__corpo">
+                <h3 class="caso__nome">Portal do cliente</h3>
+                <p class="caso__desc">A 3G Marketing produz vídeos, imagens e roteiros para vários clientes ao mesmo tempo. As aprovações aconteciam soltas em conversas de WhatsApp e e-mail, e era difícil saber o que já tinha sido aprovado, o que voltou com ajuste e o que ainda estava parado.</p>
+                <dl class="caso__ficha"><div><dt>Cliente</dt><dd>3G Marketing</dd></div><div><dt>Entrega</dt><dd>Sistema com login</dd></div></dl>
+                <a class="caso__abrir" href="projetos/#portal-do-cliente"><span class="caso__abrir-texto">ver case completo</span><span class="caso__abrir-icone" aria-hidden="true"></span></a>
+              </div>
+              <div class="casos__setas">
+                <button class="casos__seta casos__seta--ant" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="casos__seta casos__seta--prox" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </article>
+          </div>
+          <div class="casos__slide" data-id="asisto-fab">
+            <article class="caso caso--destaque caso--abre" id="asisto-fab">
+              <div class="caso__visual caso__visual--b">
+                <video class="caso__foto" src="img/cases/asisto-video.mp4?v=1" poster="img/cases/capa-asisto.webp?v=2" aria-label="Rolagem do site da Asisto no notebook" width="1200" height="960" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="caso__corpo">
+                <h3 class="caso__nome">Asisto</h3>
+                <p class="caso__desc">A Asisto é uma empresa de tecnologia criada para simplificar operações complexas. Tem um portfólio de produtos, como ERP, FLOW, ATENDE, VOICE, LMS e FAB, este voltado à cadeia moveleira, além de serviços sob medida.</p>
+                <dl class="caso__ficha"><div><dt>Cliente</dt><dd>Asisto</dd></div><div><dt>Entrega</dt><dd>Site institucional</dd></div></dl>
+                <a class="caso__abrir" href="projetos/#asisto-fab"><span class="caso__abrir-texto">ver case completo</span><span class="caso__abrir-icone" aria-hidden="true"></span></a>
+              </div>
+              <div class="casos__setas">
+                <button class="casos__seta casos__seta--ant" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="casos__seta casos__seta--prox" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </article>
+          </div>
+          <div class="casos__slide" data-id="nilza-nail-design">
+            <article class="caso caso--destaque caso--abre" id="nilza-nail-design">
+              <div class="caso__visual caso__visual--b">
+                <video class="caso__foto" src="img/cases/nilza-video.mp4?v=1" poster="img/cases/capa-nilza.webp?v=2" aria-label="Rolagem do site da Nilza Nail Design no celular" width="1200" height="960" autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="caso__corpo">
+                <h3 class="caso__nome">Nilza Nail Design</h3>
+                <p class="caso__desc">A Nilza faz alongamento de unhas e atende com hora marcada. As clientes chegavam pelo Instagram e pelo WhatsApp e sempre faziam as mesmas perguntas: quanto custa, qual a diferença entre colocação e manutenção, onde fica e que horas atende.</p>
+                <dl class="caso__ficha"><div><dt>Cliente</dt><dd>Nilza Nail Design</dd></div><div><dt>Entrega</dt><dd>Landing page</dd></div></dl>
+                <a class="caso__abrir" href="projetos/#nilza-nail-design"><span class="caso__abrir-texto">ver case completo</span><span class="caso__abrir-icone" aria-hidden="true"></span></a>
+              </div>
+              <div class="casos__setas">
+                <button class="casos__seta casos__seta--ant" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="casos__seta casos__seta--prox" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </article>
+          </div>
+          </div>
+        </div>
+
+        <!-- miniaturas: seis por vez; os pontos trocam de página -->
+        <div class="casos__tira" aria-label="Todos os projetos">
+          <div class="casos__trilho">
+            <button class="casos__mini ativo casos__mini--b" type="button" data-id="reobote-imoveis" aria-label="Ver Reobote Imóveis"><img src="img/cases/mini-reobote.webp?v=3" alt="" width="520" height="293" loading="lazy"></button>
+            <button class="casos__mini casos__mini--c" type="button" data-id="reobote-manutencao-ia" aria-label="Ver Manutenção com IA"><img src="img/cases/mini-manutencao-ia.webp?v=3" alt="" width="520" height="293" loading="lazy"></button>
+            <button class="casos__mini casos__mini--a" type="button" data-id="3g-marketing" aria-label="Ver 3G Marketing"><img src="img/cases/mini-3g.webp?v=2" alt="" width="520" height="293" loading="lazy"></button>
+            <button class="casos__mini casos__mini--a" type="button" data-id="portal-do-cliente" aria-label="Ver Portal do cliente"><img src="img/cases/mini-portal.webp?v=2" alt="" width="520" height="293" loading="lazy"></button>
+            <button class="casos__mini casos__mini--b" type="button" data-id="asisto-fab" aria-label="Ver Asisto"><img src="img/cases/mini-asisto.webp?v=2" alt="" width="520" height="293" loading="lazy"></button>
+            <button class="casos__mini casos__mini--a" type="button" data-id="nilza-nail-design" aria-label="Ver Nilza Nail Design"><img src="img/cases/mini-nilza.webp?v=2" alt="" width="520" height="293" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="casos__pontos" role="group" aria-label="Páginas de projetos"></div>
+      </div>
+      </div>
+
+      <div class="container">
+      </div>
+    </section>
+
+    <section class="secao secao--servicos" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="svcs-palco">
+      <div class="container">
+        <h2 class="secao__titulo" id="servicos-titulo">Serviços</h2>
+        <p class="servicos__sub">Por trás de uma história, alguém que entende o que seu negócio precisa.</p>
+        <ul class="svcs">
+          <li>
+            <a class="svc" href="servicos/#manutencao">
+              <span class="svc__icone svc__icone--ia"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="16" opacity=".15"/><circle class="i-gira" cx="20" cy="20" r="16" stroke-linecap="round" stroke-dasharray="25 100.5"/><path class="i-brilho" fill="currentColor" stroke="none" d="M20 11l2.2 6.8L29 20l-6.8 2.2L20 29l-2.2-6.8L11 20l6.8-2.2z"/></svg></span>
+              <span class="svc__nome">Manutenção<br>com IA</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="servicos/#sites">
+              <span class="svc__icone svc__icone--lp"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" opacity=".35"/><rect class="i-escreve" x="12.5" y="9" width="15" height="3" rx="1.5" fill="currentColor" stroke="none"/><rect class="i-escreve i-escreve--2" x="12.5" y="15" width="10" height="3" rx="1.5" fill="currentColor" stroke="none"/><rect class="i-cta" x="12.5" y="25" width="15" height="6" rx="3" fill="currentColor" stroke="none"/></svg></span>
+              <span class="svc__nome">Landing<br>Pages</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="servicos/#sites">
+              <span class="svc__icone svc__icone--inst"><span class="i-janela" aria-hidden="true"><span class="i-topo"><i></i><i></i><i></i></span><span class="i-osso i-osso--t"></span><span class="i-osso"></span><span class="i-osso i-osso--c"></span></span></span>
+              <span class="svc__nome">Sites<br>Institucionais</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="servicos/#sites">
+              <span class="svc__icone svc__icone--loja"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sacola"><path d="M8 14h24l-1.6 20.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8z"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/></g><rect class="i-item" x="16.5" y="2" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg></span>
+              <span class="svc__nome">Vitrine<br>de Produtos</span>
+            </a>
+          </li>
+          <li>
+            <a class="svc" href="servicos/#sistemas">
+              <span class="svc__icone svc__icone--ok"><span class="i-ok" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="16" opacity=".15"/><circle class="ld-arco" cx="20" cy="20" r="16" stroke-linecap="round"/></svg><svg class="ld-check" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M13 20.5l5 5 9-10"/></svg></span></span>
+              <span class="svc__nome">Portal<br>de Aprovação</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+          </div>
+    </section>
+
+    <!-- TARJA DE FERRAMENTAS -->
+    <div class="tarja" id="ferramentas" aria-label="Ferramentas">
+      <div class="tarja__trilho">
+        <ul class="tarja__lista">
+          <li><img src="img/logos/logo-adobe.png?v=2" alt="Adobe" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="Figma" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="GitHub" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="Claude" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="Claude Code" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="Hostinger" width="162" height="48"></li><li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
+        </ul>
+        <ul class="tarja__lista" aria-hidden="true">
+          <li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CONTATO -->
+    <section class="agente" aria-labelledby="agente-titulo">
+      <canvas class="agente__canvas" aria-hidden="true"></canvas>
+      <div class="agente__palco">
+        <div class="agente__texto">
+          <h2 class="agente__titulo" id="agente-titulo">Vamos tirar sua ideia do papel?</h2>
+          <div class="agente__botoes">
+            <a href="contato/" class="menu__cta agente__cta"><span>Fale comigo</span></a>
+          </div>
+        </div>
+        <div class="agente__figura" aria-hidden="true"></div>
+      </div>
+      <span class="revela__ancora" id="contato"></span>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__cartao">
+      <div class="rodape__colunas">
+        <div class="rodape__coluna">
+          <p class="rodape__rotulo">Bruno Biazutto</p>
+          <p>Product designer<br>↳ UI/UX e IA aplicada<br>Sites — Sistemas</p>
+        </div>
+        <nav class="rodape__coluna" aria-label="Navegação do rodapé">
+          <p class="rodape__rotulo">Navegação</p>
+          <ul class="rodape__links rodape__links--grade">
+            <li><a href="./">Home</a></li>
+            <li><a href="sobre/">Sobre</a></li>
+            <li><a href="projetos/">Projetos</a></li>
+            <li><a href="servicos/">Serviços</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="rodape__coluna rodape__coluna--fim">
+          <p class="rodape__rotulo">Siga</p>
+          <ul class="rodape__links rodape__links--linha">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Behance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="rodape__assinatura" aria-hidden="true"><span style="--i:0">b</span><span style="--i:1">i</span><span style="--i:2">a</span><span style="--i:3">z</span><span style="--i:4">u</span><span style="--i:5">t</span><span style="--i:6">t</span><span style="--i:7">o</span></p>
+
+      <div class="rodape__barra">
+        <span class="rodape__copy">©2026 Bruno Biazutto</span>
+        <span class="rodape__site">Product design, UI/UX e IA aplicada</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/esfera.js?v=99"></script>
+  <script src="js/topo.js?v=3"></script>
+  <script src="js/casos.js?v=15"></script>
+  <script src="js/arco.js?v=3"></script>
+  <script src="js/anel.js?v=2"></script>
+  <script src="js/servicos-luz.js?v=2"></script>
+  <script src="js/surge.js?v=8"></script>
+  <script src="js/rodape.js?v=3"></script>
+  <script src="js/liquido.js?v=2"></script>
+  <script src="js/agente.js?v=2"></script>
+
+</body>
+</html>
