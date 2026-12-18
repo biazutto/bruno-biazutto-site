@@ -9,7 +9,7 @@
   const lista = form.querySelector('.assunto__lista');
   const rotulo = gatilho.querySelector('span');
   const abre = (sim) => { lista.hidden = !sim; gatilho.setAttribute('aria-expanded', String(sim)); };
-  const escolhidos = () => [...form.querySelectorAll('input:checked')].map((i) => i.value);
+  const escolhidos = () => [...form.querySelectorAll('input:checked')].map((i) => i.parentElement.textContent.trim()); // o nome como está na tela
   gatilho.addEventListener('click', () => abre(lista.hidden));
   // a lista continua aberta para marcar mais de um; fecha ao clicar fora ou no Esc
   document.addEventListener('click', (e) => { if (!e.target.closest('.assunto__campo')) abre(false); });
@@ -18,12 +18,14 @@
   form.addEventListener('change', () => { aviso.textContent = ''; escreve(); });
   // ao voltar para a página, o navegador pode trazer as marcações de antes
   window.addEventListener('pageshow', escreve);
+  document.addEventListener('idioma', escreve);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const marcados = escolhidos();
     if (!marcados.length) { aviso.textContent = 'Selecione pelo menos um assunto.'; return; }
     if (!WHATSAPP) { aviso.textContent = 'O envio ainda não está ligado.'; return; }
-    const texto = `Olá, Bruno! Quero falar sobre: ${marcados.join(', ')}.`;
+    const abertura = document.documentElement.lang === 'en' ? "Hi Bruno! I'd like to talk about" : 'Olá, Bruno! Quero falar sobre';
+    const texto = `${abertura}: ${marcados.join(', ')}.`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   });
 })();

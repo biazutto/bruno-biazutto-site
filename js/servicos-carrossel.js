@@ -5,6 +5,7 @@
   if (!trilho) return;
   const originais = [...trilho.children];
   const faixa = trilho.parentElement;
+  const modelos = originais.map((n) => n.cloneNode(true)); // guardadas antes da tradução (js/idiomas.js)
   const VELOCIDADE = 40; // px por segundo
 
   const monta = () => {
@@ -13,7 +14,7 @@
     if (!conjunto) return;
     const precisa = originais.length * (Math.ceil(faixa.clientWidth / conjunto) + 1);
     while (trilho.children.length < precisa) {
-      const copia = originais[trilho.children.length % originais.length].cloneNode(true);
+      const copia = modelos[trilho.children.length % modelos.length].cloneNode(true);
       copia.setAttribute('aria-hidden', 'true');
       copia.querySelector('a').tabIndex = -1;
       trilho.appendChild(copia);

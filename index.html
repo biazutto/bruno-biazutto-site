@@ -19,12 +19,14 @@
   <link rel="stylesheet" href="css/revela.css?v=8">
   <link rel="stylesheet" href="css/surge.css?v=1">
   <link rel="stylesheet" href="css/agente.css?v=4">
+  <link rel="stylesheet" href="css/depoimentos.css?v=5">
+  <link rel="stylesheet" href="css/idiomas.css?v=5">
 </head>
 <body>
 
   <header class="topo">
     <div class="container topo__inner">
-      <a href="./" class="logo" aria-label="Bruno Biazutto"><img src="img/LOGO%20BRUNO%20WHITE%20ok%20ok.png?v=1" alt="Bruno Biazutto" width="205" height="22"></a>
+      <a href="./" class="logo" aria-label="Bruno Biazutto"><img src="img/LOGO%20BRUNO%20WHITE.png?v=2" alt="Bruno Biazutto" width="211" height="22"></a>
       <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
       <nav class="menu" id="menu">
         <a href="sobre/">Sobre</a>
@@ -51,6 +53,18 @@
         </a>
       </div>
     </section>
+
+    <!-- TARJA DE FERRAMENTAS -->
+    <div class="tarja" id="ferramentas" aria-label="Ferramentas">
+      <div class="tarja__trilho">
+        <ul class="tarja__lista">
+          <li><img src="img/logos/logo-adobe.png?v=2" alt="Adobe" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="Figma" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="GitHub" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="Claude" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="Claude Code" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="Hostinger" width="162" height="48"></li><li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
+        </ul>
+        <ul class="tarja__lista" aria-hidden="true">
+          <li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
+        </ul>
+      </div>
+    </div>
 
     <!-- DO PRODUTO AO PÚBLICO -->
     <section class="oficio" id="oficio" aria-labelledby="oficio-titulo">
@@ -233,7 +247,7 @@
           <li>
             <a class="svc" href="servicos/#manutencao">
               <span class="svc__icone svc__icone--ia"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="16" opacity=".15"/><circle class="i-gira" cx="20" cy="20" r="16" stroke-linecap="round" stroke-dasharray="25 100.5"/><path class="i-brilho" fill="currentColor" stroke="none" d="M20 11l2.2 6.8L29 20l-6.8 2.2L20 29l-2.2-6.8L11 20l6.8-2.2z"/></svg></span>
-              <span class="svc__nome">Manutenção<br>com IA</span>
+              <span class="svc__nome" data-en="AI|Maintenance">Manutenção<br>com IA</span>
             </a>
           </li>
           <li>
@@ -245,19 +259,19 @@
           <li>
             <a class="svc" href="servicos/#sites">
               <span class="svc__icone svc__icone--inst"><span class="i-janela" aria-hidden="true"><span class="i-topo"><i></i><i></i><i></i></span><span class="i-osso i-osso--t"></span><span class="i-osso"></span><span class="i-osso i-osso--c"></span></span></span>
-              <span class="svc__nome">Sites<br>Institucionais</span>
+              <span class="svc__nome" data-en="Corporate|Websites">Sites<br>Institucionais</span>
             </a>
           </li>
           <li>
             <a class="svc" href="servicos/#sites">
               <span class="svc__icone svc__icone--loja"><svg class="i-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sacola"><path d="M8 14h24l-1.6 20.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8z"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/></g><rect class="i-item" x="16.5" y="2" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg></span>
-              <span class="svc__nome">Vitrine<br>de Produtos</span>
+              <span class="svc__nome" data-en="Product|Showcase">Vitrine<br>de Produtos</span>
             </a>
           </li>
           <li>
             <a class="svc" href="servicos/#sistemas">
               <span class="svc__icone svc__icone--ok"><span class="i-ok" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="16" opacity=".15"/><circle class="ld-arco" cx="20" cy="20" r="16" stroke-linecap="round"/></svg><svg class="ld-check" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M13 20.5l5 5 9-10"/></svg></span></span>
-              <span class="svc__nome">Portal<br>de Aprovação</span>
+              <span class="svc__nome" data-en="Approval|Portal">Portal<br>de Aprovação</span>
             </a>
           </li>
         </ul>
@@ -265,17 +279,78 @@
           </div>
     </section>
 
-    <!-- TARJA DE FERRAMENTAS -->
-    <div class="tarja" id="ferramentas" aria-label="Ferramentas">
-      <div class="tarja__trilho">
-        <ul class="tarja__lista">
-          <li><img src="img/logos/logo-adobe.png?v=2" alt="Adobe" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="Figma" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="GitHub" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="Claude" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="Claude Code" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="Hostinger" width="162" height="48"></li><li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
-        </ul>
-        <ul class="tarja__lista" aria-hidden="true">
-          <li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-adobe.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-figma.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-github.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-claude-code.png?v=2" alt="" width="162" height="48"></li><li><img src="img/logos/logo-hostinger.png?v=2" alt="" width="162" height="48"></li>
-        </ul>
+    <!-- DEPOIMENTOS -->
+    <section class="depos" aria-labelledby="depos-titulo">
+      <div class="container">
+        <h2 class="secao__titulo" id="depos-titulo">Depoimentos</h2>
+        <div class="depos__palco" tabindex="0">
+          <ul class="depos__trilho">
+            <li class="depos__card">
+              <blockquote>Bruno grato também pela criação do nosso site a qual ficamos surpresos pela dedicação e qualidade e também pelas ferramentas em conhecimento que vieram como transbordo em nossos colaboradores.</blockquote>
+              <div class="depos__rodape">
+                <div>
+                  <div class="depos__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <strong>Daniel</strong>
+                </div>
+                <div class="depos__servico"><span>Vitrine</span><span>Reobote Imóveis</span></div>
+              </div>
+            </li>
+            <li class="depos__card">
+              <blockquote>Passando para agradecer pelo treinamento, pela parceria e pela paciência que teve com minha equipe em treiná-los no passo a passo para a integração do site.</blockquote>
+              <div class="depos__rodape">
+                <div>
+                  <div class="depos__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <strong>Daniel</strong>
+                </div>
+                <div class="depos__servico"><span>Manutenção com IA</span><span>Reobote Imóveis</span></div>
+              </div>
+            </li>
+          </ul>
+          <!-- Aguardando texto do cliente: para publicar, preencher e devolver para dentro da lista acima.
+            <li class="depos__card">
+              <blockquote>Inserir depoimento...</blockquote>
+              <div class="depos__rodape">
+                <div>
+                  <div class="depos__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <strong>Eduardo</strong>
+                </div>
+                <div class="depos__servico"><span>Site</span><span>Asisto</span></div>
+              </div>
+            </li>
+            <li class="depos__card">
+              <blockquote>Inserir depoimento...</blockquote>
+              <div class="depos__rodape">
+                <div>
+                  <div class="depos__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <strong>Gabriely</strong>
+                </div>
+                <div class="depos__servico"><span>Landing Page</span><span>3G Marketing</span></div>
+              </div>
+            </li>
+            <li class="depos__card">
+              <blockquote>Inserir depoimento...</blockquote>
+              <div class="depos__rodape">
+                <div>
+                  <div class="depos__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <strong>Gabriely</strong>
+                </div>
+                <div class="depos__servico"><span>Portal de Aprovação</span><span>3G Marketing</span></div>
+              </div>
+            </li>
+            <li class="depos__card">
+              <blockquote>Inserir depoimento...</blockquote>
+              <div class="depos__rodape">
+                <div>
+                  <div class="depos__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <strong>Nilza</strong>
+                </div>
+                <div class="depos__servico"><span>Landing Page</span><span>Nilza Nail Design</span></div>
+              </div>
+            </li>
+          -->
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- CONTATO -->
     <section class="agente" aria-labelledby="agente-titulo">
@@ -307,7 +382,7 @@
             <li><a href="sobre/">Sobre</a></li>
             <li><a href="projetos/">Projetos</a></li>
             <li><a href="servicos/">Serviços</a></li>
-            <li><a href="#contato">Contato</a></li>
+            <li><a href="contato/">Contato</a></li>
           </ul>
         </nav>
         <div class="rodape__coluna rodape__coluna--fim">
@@ -328,6 +403,8 @@
     </div>
   </footer>
 
+  <script src="js/depoimentos.js?v=6"></script>
+  <script src="js/idiomas.js?v=9"></script>
   <script src="js/esfera.js?v=99"></script>
   <script src="js/topo.js?v=3"></script>
   <script src="js/casos.js?v=15"></script>

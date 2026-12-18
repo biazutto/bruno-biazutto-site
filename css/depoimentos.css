@@ -1,0 +1,31 @@
+/* Home: carrossel de depoimentos (js/depoimentos.js) */
+.depos { background: #0b0b0f; color: #fff; padding: 72px 0; text-align: center; }
+.depos .secao__titulo { margin: 0 0 32px; }
+/* faixa contínua: as bordas somem num degradê */
+.depos__palco {
+  overflow: hidden; container-type: inline-size; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+.depos__palco:active { cursor: grabbing; }
+.depos__trilho { display: flex; gap: 16px; width: max-content; margin: 0; padding: 4px 0; list-style: none; will-change: transform; }
+.depos__card {
+  flex: 0 0 calc((100cqw - 2 * 16px) / 3); box-sizing: border-box; text-align: left; transition: transform .2s;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+  padding: 24px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #121216;
+}
+.depos__card:hover { transform: translateY(-2px); }
+.depos__card blockquote { margin: 0; font-size: 15px; line-height: 1.55; }
+.depos__rodape { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; font-size: 14px; }
+.depos__rodape strong { display: block; color: var(--cinza); }
+.depos__estrelas { color: #d4a017; font-size: 16px; letter-spacing: 3px; white-space: nowrap; }
+.depos__servico { text-align: right; color: var(--cinza); }
+.depos__servico span { display: block; }
+.depos__palco:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 3px; }
+
+@media (max-width: 900px) { .depos__card { flex-basis: calc((100cqw - 16px) / 2); } }
+@media (max-width: 560px) {
+  .depos { padding: 56px 0; }
+  .depos__card { flex-basis: 82cqw; padding: 20px; }
+  .depos__palco { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+}

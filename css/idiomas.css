@@ -1,0 +1,32 @@
+/* botão PT | EN (criado por js/idiomas.js) */
+.idioma { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--borda); border-radius: 99px; }
+.idioma button {
+  min-width: 36px; height: 28px; padding: 0 8px; border: 0; border-radius: 99px; cursor: pointer;
+  background: transparent; color: var(--cinza); font: 600 12px/1 var(--corpo); transition: background-color .2s, color .2s;
+}
+.idioma button:hover { color: var(--branco); }
+.idioma button[aria-pressed="true"] { background: var(--branco); color: #0b0b0f; }
+.idioma button:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .idioma { align-self: flex-start; margin-top: 20px; }
+  .idioma button { min-width: 52px; height: 36px; font-size: 14px; }
+}
+
+@media (max-width: 700px) {
+  /* em inglês o selo passa de uma linha no celular */
+  html[lang="en"] .oficio__selo, html[lang="en"] #sobre-titulo { font-size: 13px; }
+}
+
+/* tela larga: o botão mora fora da pílula, à direita dela */
+@media (min-width: 1060px) {
+  .topo:not(.rolado) .topo__inner { width: calc(100% - 220px); }
+  .topo > .idioma {
+    position: absolute; top: 26px; left: calc(100% - 100px); pointer-events: auto;
+    background: rgba(17, 17, 20, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    transition: left .7s cubic-bezier(.22, 1, .36, 1), top .7s cubic-bezier(.22, 1, .36, 1), opacity .35s;
+  }
+  .topo.rolado > .idioma { top: 27px; left: calc(50% + 446px); }
+  /* na Home o menu fica escondido na abertura; o botão acompanha */
+  body:has(.esfera) .topo:not(.rolado):not(:focus-within) > .idioma { opacity: 0; pointer-events: none; }
+}
