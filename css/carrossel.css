@@ -42,10 +42,10 @@
 .casos__mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .casos__mini:hover { opacity: 1; transform: translateY(-3px); }
 .casos__mini.ativo { opacity: 1; border-color: var(--lavanda); }
-.casos__mini--a { background: radial-gradient(80% 70% at 50% 100%, rgba(79, 70, 229, 0.45), transparent 70%), linear-gradient(160deg, #1b1840, #0f0f1a); }
-.casos__mini--b { background: radial-gradient(80% 70% at 50% 100%, rgba(129, 140, 248, 0.32), transparent 70%), linear-gradient(160deg, #231a3d, #12101c); }
-.casos__mini--c { background: radial-gradient(80% 70% at 50% 100%, rgba(79, 70, 229, 0.35), transparent 70%), linear-gradient(160deg, #16203d, #0e1018); }
-.casos__mini--d { background: radial-gradient(80% 70% at 50% 100%, rgba(129, 140, 248, 0.25), transparent 70%), linear-gradient(160deg, #1d1b2e, #0d0d14); }
+.casos__mini--a { background: radial-gradient(80% 70% at 50% 100%, rgba(0, 63, 255, 0.45), transparent 70%), linear-gradient(160deg, #282b30, #141415); }
+.casos__mini--b { background: radial-gradient(80% 70% at 50% 100%, rgba(0, 63, 255, 0.32), transparent 70%), linear-gradient(160deg, #282b2f, #151617); }
+.casos__mini--c { background: radial-gradient(80% 70% at 50% 100%, rgba(0, 63, 255, 0.35), transparent 70%), linear-gradient(160deg, #26292d, #121314); }
+.casos__mini--d { background: radial-gradient(80% 70% at 50% 100%, rgba(0, 63, 255, 0.25), transparent 70%), linear-gradient(160deg, #232426, #0d0d14); }
 .casos__mini-vazio { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 
 /* pontos = páginas de miniaturas */
@@ -73,7 +73,7 @@
 }
 .casos__palco .caso__tags li:hover {
   transform: translateY(-4px); background: var(--destaque); border-color: var(--destaque); color: var(--branco);
-  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.7);
+  box-shadow: 0 10px 24px -8px rgba(0, 63, 255, 0.7);
 }
 @media (prefers-reduced-motion: reduce) {
   .casos__palco .caso__tags li:hover { transform: none; }

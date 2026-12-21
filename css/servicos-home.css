@@ -1,5 +1,5 @@
 /* Home: secao Servicos (cinco cards) */
-.secao--servicos { background: #e2e2e0; color: #0b0b0f; text-align: center; }
+.secao--servicos { background: #e2e2e0; color: #0e0e0e; text-align: center; }
 .secao--servicos .secao__titulo { margin-bottom: 16px; }
 .servicos__sub { font-size: 15px; line-height: 1.5; margin: 0 0 40px; }
 .svcs { list-style: none; margin: 0 auto; padding: 0; max-width: 1062px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
@@ -15,14 +15,14 @@
 /* zoom no card sob o mouse */
 .svcs li { position: relative; }
 .svcs li:hover, .svcs li:focus-within { z-index: 1; }
-.svc:hover, .svc:focus-visible { transform: scale(1.08); box-shadow: 0 24px 48px -18px rgba(11, 11, 15, .5); }
+.svc:hover, .svc:focus-visible { transform: scale(1.08); box-shadow: 0 24px 48px -18px rgba(14, 14, 14, .5); }
 
 /* luz que segue o cursor: um brilho no fundo da secao e outro dentro dos cards */
 .secao--servicos { position: relative; padding: 0; }
 .svcs-palco { position: relative; overflow: hidden; isolation: isolate; padding: 140px 0; }
 .svcs-palco::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(99, 91, 255, .34), transparent 70%);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(0, 63, 255, .55), transparent 70%);
   opacity: 0; transition: opacity .4s;
   /* o brilho some antes das bordas, sem corte na emenda com a próxima seção */
   -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 62%, transparent 96%);
@@ -33,11 +33,11 @@
   opacity: 0; transition: opacity .4s;
 }
 /* reflexo no corpo do card */
-.svc::before { z-index: -1; background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, .42), transparent 70%); }
+.svc::before { z-index: -1; background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 63, 255, .42), transparent 70%); }
 /* contorno aceso */
 .svc::after {
   padding: 1.5px;
-  background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), #c3c8ff, transparent 70%);
+  background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), #c3daff, transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
@@ -65,13 +65,13 @@
 }
 .deal-face svg * { animation: none !important; }
 .deal-face--luz {
-  background: linear-gradient(150deg, #818cf8, #4f46e5 70%);
+  background: linear-gradient(150deg, #003fff, #003fff 70%);
   -webkit-mask-image: radial-gradient(circle at 100% 0, #000 calc(var(--fill, 0) * 150% - 40%), transparent calc(var(--fill, 0) * 150%));
   mask-image: radial-gradient(circle at 100% 0, #000 calc(var(--fill, 0) * 150% - 40%), transparent calc(var(--fill, 0) * 150%));
 }
-.deal-sombra { position: absolute; inset: 0; pointer-events: none; background: #040a26; opacity: var(--sh, 0); }
-.deal-sombra--d { background: linear-gradient(270deg, #040a26, transparent 45%); opacity: var(--edge-r, 0); }
-.deal-sombra--e { background: linear-gradient(90deg, #040a26, transparent 45%); opacity: var(--edge-l, 0); }
+.deal-sombra { position: absolute; inset: 0; pointer-events: none; background: #121418; opacity: var(--sh, 0); }
+.deal-sombra--d { background: linear-gradient(270deg, #121418, transparent 45%); opacity: var(--edge-r, 0); }
+.deal-sombra--e { background: linear-gradient(90deg, #121418, transparent 45%); opacity: var(--edge-l, 0); }
 
 @media (max-width: 900px) {
   .svcs-palco { padding: 88px 0; }
@@ -157,3 +157,8 @@
   .i-item { opacity: 0; }
   .ld-arco { stroke-dasharray: 100.5 100.5; } .ld-check path { stroke-dashoffset: 0; }
 }
+
+/* mesmo contorno dos cards de /servicos: fino em repouso, azul com o mouse em cima */
+.secao--servicos .svc { background: #121216; border: 1px solid rgba(255, 255, 255, .1); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .3s; }
+.secao--servicos .svc:hover, .secao--servicos .svc:focus-visible { border-color: rgba(0, 63, 255, .5); }
+.secao--servicos .svc::after { inset: -1px; }

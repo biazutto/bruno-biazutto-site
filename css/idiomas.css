@@ -5,7 +5,7 @@
   background: transparent; color: var(--cinza); font: 600 12px/1 var(--corpo); transition: background-color .2s, color .2s;
 }
 .idioma button:hover { color: var(--branco); }
-.idioma button[aria-pressed="true"] { background: var(--branco); color: #0b0b0f; }
+.idioma button[aria-pressed="true"] { background: var(--branco); color: #0e0e0e; }
 .idioma button:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 2px; }
 
 @media (max-width: 700px) {

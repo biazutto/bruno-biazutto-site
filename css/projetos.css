@@ -4,11 +4,11 @@
 .projetos-pag__cabeca .secao__titulo { margin: 0; text-align: left; }
 .projetos-pag .casos--home .caso__abrir { background: transparent; cursor: pointer; font: inherit; font-size: 14px; }
 
-.ver { margin-top: 24px; padding: 56px 80px 40px; border-radius: 22px; background: #d9d9d7; color: #0B0B0F; scroll-margin-top: 96px; }
+.ver { margin-top: 24px; padding: 56px 80px 40px; border-radius: 22px; background: #d9d9d7; color: #0e0e0e; scroll-margin-top: 96px; }
 .ver__tela { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #000; }
 .ver__tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #000; }
-.ver__tela--borrada::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); background: rgba(11, 11, 15, .18); } /* só visual: a rolagem continua passando para o treinamento */
-.ver__tela--borrada::before { content: attr(data-aviso); position: absolute; left: 50%; bottom: 18px; translate: -50% 0; z-index: 3; pointer-events: none; padding: 9px 18px; border-radius: 999px; background: rgba(11, 11, 15, .82); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.ver__tela--borrada::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); background: rgba(14, 14, 14, .18); } /* só visual: a rolagem continua passando para o treinamento */
+.ver__tela--borrada::before { content: attr(data-aviso); position: absolute; left: 50%; bottom: 18px; translate: -50% 0; z-index: 3; pointer-events: none; padding: 9px 18px; border-radius: 999px; background: rgba(14, 14, 14, .82); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .ver__tela--foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 
 .ver__mouse { display: block; width: 18px; height: 28px; margin: 18px auto 0; border: 1.5px solid var(--destaque); border-radius: 12px; position: relative; }

@@ -192,7 +192,7 @@
   const cv = botao.querySelector('.esfera__luz');
   const gl = cv.getContext('webgl', { antialias: false, depth: false, alpha: false });
   if (!gl) return;
-  const FX = { cores: ['#ffffff', '#eceefc', '#aab2f8', '#ffffff'], speed: 1, boost: 4, scale: 0.4, intensity: 1, rim: 1, lens: 1.4, follow: 8, fill: 0.6 };
+  const FX = { cores: ['#ffffff', '#ecf2fc', '#aac8f8', '#ffffff'], speed: 1, boost: 4, scale: 0.4, intensity: 1, rim: 1, lens: 1.4, follow: 8, fill: 0.6 };
   const FRAG = `precision mediump float;
 uniform vec2 R,Q,E;uniform vec3 A,B,C,D;uniform float T,H,K,M,P,S,I,Z,W,L,O,X;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}

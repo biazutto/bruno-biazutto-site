@@ -1,6 +1,6 @@
 /* Home: "Vamos tirar sua ideia do papel?" com o gradiente que sobe na rolagem (js/revela.js) */
 /* sobe 2px para não sobrar linha na emenda com a seção de cima */
-.revela { position: relative; text-align: center; background: #0b0b0f; }
+.revela { position: relative; text-align: center; background: #0e0e0e; }
 .revela__palco { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 120px 0; }
 
 .revela__depois { color: #fff; max-width: 90%; }

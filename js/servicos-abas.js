@@ -32,8 +32,27 @@
   if ('ResizeObserver' in window) { const olho = new ResizeObserver(posiciona); abas.forEach((a) => olho.observe(a)); olho.observe(trilho); }
   posiciona();
 
+  /* os dois cards com a mesma altura (a do maior), para a página não pular ao trocar de aba */
+  const paineis = abas.map((a) => document.getElementById(a.getAttribute('aria-controls')));
+  const iguala = () => {
+    paineis.forEach((p) => { p.style.minHeight = ''; });
+    const alturas = paineis.map((p) => {
+      const escondido = p.hidden;
+      p.hidden = false;
+      const h = p.offsetHeight;
+      p.hidden = escondido;
+      return h;
+    });
+    const maior = `${Math.max(...alturas)}px`;
+    paineis.forEach((p) => { p.style.minHeight = maior; });
+  };
+  iguala();
+  // mede de novo quando a largura, a fonte ou o idioma mudam
+  addEventListener('resize', iguala);
+  document.fonts?.ready.then(iguala);
+
   abas.forEach((aba, i) => {
-    aba.addEventListener('click', () => { escolhe(aba); posiciona(); });
+    aba.addEventListener('click', () => { iguala(); escolhe(aba); posiciona(); });
     aba.addEventListener('keydown', (e) => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;

@@ -28,7 +28,7 @@
     dpr = Math.min(2, devicePixelRatio || 1) * 1.25;
     const linhas = [...titulo.childNodes].map((no) => ({
       texto: (no.textContent || '').trim(),
-      cor: no.nodeType === 1 ? 'rgba(245,245,247,0.5)' : '#ffffff',
+      cor: no.nodeType === 1 ? 'rgba(245, 245, 247,0.5)' : '#ffffff',
     })).filter((l) => l.texto);
     const r0 = titulo.getBoundingClientRect();
     cssW = Math.ceil(r0.width + pad * 2);

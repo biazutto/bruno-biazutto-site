@@ -11,7 +11,7 @@
   const depois = trilho.querySelector('.revela__depois');
 
   // ── Ajustes ───────────────────────────────────────────────
-  const CORES = ['#e2e2e0', '#e0e2ff', '#a5acf9', '#818cf8', '#4f46e5', '#0b0b0f']; // antes, borda do morro, depois
+  const CORES = ['#e2e2e0', '#e0ecff', '#a5c5f9', '#003fff', '#003fff', '#0e0e0e']; // antes, borda do morro, depois
   const ALTURA = 0.6, LARGURA = 0.25, CENTRO = 0.5, BORDA = 0.38, GRAO = 4, SUAVE = 0.12;
   const MAX = 8;
 

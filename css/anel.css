@@ -19,7 +19,7 @@
 .orh .pn .ct { position: absolute; inset: 0; transition: opacity .35s; }
 .orh .bk .pn .ct { opacity: 0; }
 .orh .bk .pn { background: #ebebe9 !important; box-shadow: none; }
-.orh .pn i { position: absolute; left: 14px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(150deg, #5a5a5e, #0b0b0f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.orh .pn i { position: absolute; left: 14px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 9px; display: grid; place-items: center; background: var(--destaque); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
 .orh .pn i svg { width: 16px; height: 16px; }
 .orh .pn b { position: absolute; left: 55px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: #141414; line-height: 23px; white-space: nowrap; }
 .orh .pn small { position: absolute; left: 55px; font-size: 15px; color: #55555a; white-space: nowrap; }

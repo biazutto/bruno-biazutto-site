@@ -18,7 +18,7 @@
 .abre-svc__lado:has(:focus-visible) .carrossel-svc { animation: none; }
 .carrossel-svc li { flex: 0 0 clamp(180px, 11.6vw, 222px); margin-right: 10px; }
 .carrossel-svc .svc { background: #121216; border: 1px solid var(--borda); transition: border-color .3s, background .3s; -webkit-user-drag: none; }
-.carrossel-svc .svc:hover, .carrossel-svc .svc:focus-visible { transform: none; box-shadow: none; background: #191920; border-color: rgba(129, 140, 248, .5); }
+.carrossel-svc .svc:hover, .carrossel-svc .svc:focus-visible { transform: none; box-shadow: none; background: #191920; border-color: rgba(0, 63, 255, .5); }
 
 @media (max-width: 900px) {
   .abre-svc { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 120px 0 64px 5vw; }
@@ -34,7 +34,7 @@
 .abre-svc { position: relative; overflow: hidden; isolation: isolate; }
 .abre-svc::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(99, 91, 255, .34), transparent 70%);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(0, 63, 255, .55), transparent 70%);
   opacity: 0; transition: opacity .4s;
   -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent 96%);
   mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent 96%);

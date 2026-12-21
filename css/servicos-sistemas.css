@@ -21,7 +21,7 @@
 @media (prefers-reduced-motion: reduce) { .painel.entra-direita, .painel.entra-esquerda { --de: 0px; } }
 
 .sistema-card__produto { background: var(--indigo-950); border-radius: var(--radius-panel); padding: 56px 48px; }
-.sistema-card__selo { display: inline-block; font-size: 12px; color: var(--indigo-300); background: rgba(129,140,248,.14); border-radius: var(--radius-pill); padding: 4px 12px; margin-bottom: 20px; }
+.sistema-card__selo { display: inline-block; font-size: 12px; color: var(--indigo-300); background: rgba(0, 63, 255,.14); border-radius: var(--radius-pill); padding: 4px 12px; margin-bottom: 20px; }
 .sistema-card__titulo { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(24px, 2.2vw, 28px); line-height: 1.2; color: var(--text-on-dark); }
 .sistema-card__apoio { margin-top: 6px; color: var(--indigo-300); font-style: normal; }
 .sistema-card__texto { margin-top: 32px; font-size: 17px; color: var(--indigo-200); line-height: 1.6; }
@@ -45,13 +45,40 @@
 .sistema-card__cta { display: block; width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: var(--radius-pill); background: var(--indigo-600); color: #FFFFFF; font-weight: 500; text-align: center; cursor: pointer; transition: background .2s; }
 .sistema-card__cta:hover { background: var(--indigo-700); }
 
-.sistema-card--pronto .sistema-card__produto { background: var(--sky-950); }
-.sistema-card--pronto .sistema-card__selo { color: var(--sky-300); background: rgba(56,189,248,.14); }
-.sistema-card--pronto .sistema-card__apoio { color: var(--sky-300); }
-.sistema-card--pronto .sistema-card__texto { color: var(--sky-200); }
-.sistema-card--pronto .passo__numero { color: var(--sky-400); }
-.sistema-card--pronto .sistema-card__cta { background: var(--sky-400); color: var(--sky-950); }
-.sistema-card--pronto .sistema-card__cta:hover { background: var(--sky-300); }
+/* Sistema Pronto / Portal de aprovação: moldura branca, painel azul */
+.sistema-card--pronto {
+  --moldura: #FFFFFF;
+  --painel: #003FFF;
+  --etiqueta-bg: #FFFFFF;
+  --etiqueta-texto: #003FFF;
+  --cor-titulo: #FFFFFF; /* --titulo já é a fonte dos títulos do site */
+  --subtitulo: #FFFFFF;
+  --texto: #D6E0FF;
+  --passo-numero: #003FFF;
+  --passo-titulo: #0B0B0F;
+  --passo-texto: #55555F;
+  --divisoria: #E2E2E5;
+  --botao-bg: #003FFF;
+  --botao-texto: #FFFFFF;
+  background: var(--moldura);
+  border: 1px solid #E2E2E5;
+}
+.sistema-card--pronto .sistema-card__produto { background: var(--painel); }
+.sistema-card--pronto .sistema-card__selo { color: var(--etiqueta-texto); background: var(--etiqueta-bg); }
+.sistema-card--pronto .sistema-card__titulo { color: var(--cor-titulo); }
+.sistema-card--pronto .sistema-card__apoio { color: var(--subtitulo); }
+.sistema-card--pronto .sistema-card__texto { color: var(--texto); }
+.sistema-card--pronto .passo { border-bottom-color: var(--divisoria); }
+.sistema-card--pronto .passo:last-of-type { border-bottom: none; }
+.sistema-card--pronto .passo::before { background: var(--passo-numero); }
+.sistema-card--pronto .passo__numero { color: var(--passo-numero); }
+.sistema-card--pronto .passo__titulo { color: var(--passo-titulo); }
+.sistema-card--pronto .passo__desc { color: var(--passo-texto); }
+.sistema-card--pronto .sistema-card__cta { background: var(--botao-bg); color: var(--botao-texto); }
+.sistema-card--pronto .sistema-card__cta:hover { background: var(--indigo-700); }
+
+/* Sob Medida: borda de 1px como a do Pronto, para os dois terem o mesmo tamanho ao trocar de aba */
+#painel-medida { border: 1px solid #0B0B0F; }
 
 /* as abas são só preto e branco sobre o trilho cinza */
 .sis__pilula { background: #0b0b0c; }
@@ -67,3 +94,6 @@
   .sis__abas { flex-wrap: nowrap; }
   .sis__abas button { font-size: clamp(12.5px, 3.8vw, 15px); padding: 8px clamp(10px, 3.5vw, 16px); white-space: nowrap; }
 }
+
+/* título "Sistemas" no azul */
+#sis-titulo { color: var(--destaque); }

@@ -17,7 +17,7 @@
   const PREENCHE = 0.985;      // quanto da largura a palavra ocupa
   const COR = '#F5F5F7';       // tinta
   const BRILHO = '#FFFFFF';    // reflexo
-  const ACENTO = '#818CF8';    // leve tom lavanda onde a tinta é puxada
+  const ACENTO = '#003fff';    // leve tom lavanda onde a tinta é puxada
   const VISCOSIDADE = 0.55;    // 0 = rala, 1 = grossa e lenta
   const TRILHA = 8;            // gotas da trilha (2 a 10)
   const AUTOPLAY = true;       // uma gota passeia sozinha quando ninguém mexe
@@ -223,7 +223,7 @@ void main() {
   vec3 N = normalize(vec3(n2 * s, sqrt(max(0.0, 1.0 - s * s))));
   vec3 L = normalize(vec3(-0.45, -0.7, 0.62));
   float diff = clamp(dot(N, L), 0.0, 1.0);
-  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+  vec3 H = normalize(L + vec3(0.000, 0.384, 1.000));
   float spec = pow(max(dot(N, H), 0.0), 48.0);
   vec3 col = uInk * mix(1.0 - uShade, 1.0, diff);
   float pulled = clamp((g0 - f) / (uBevel * 1.4), 0.0, 1.0);

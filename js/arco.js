@@ -65,7 +65,7 @@ void main() {
   cor *= mix(0.62, 1.0, uAtivo);
   // contorno: lilás no projeto em destaque, quase invisível nos outros
   float aro = smoothstep(-2.4, -1.0, d);
-  cor = mix(cor, mix(vec3(0.22, 0.22, 0.26), vec3(0.506, 0.549, 0.973), uAtivo), aro);
+  cor = mix(cor, mix(vec3(0.235, 0.239, 0.243), vec3(0.000, 0.247, 1.000), uAtivo), aro);
   cor *= 1.0 - vBack * 0.3;
   o = vec4(cor, 1.0) * dentro * shown;
 }`;
