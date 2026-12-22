@@ -108,3 +108,15 @@
   .casos--home .casos__palco .caso--destaque .caso__desc { font-size: 13.5px; line-height: 1.45; margin-bottom: 14px; }
   .casos--home .casos__setas { right: 28px; bottom: 24px; }
 }
+
+/* celular, Home e Projetos: card compacto na vertical */
+@media (max-width: 900px) {
+  .grade-projetos .casos__palco .caso--destaque .caso__corpo { padding: 18px 20px 20px; }
+  .grade-projetos .casos__palco .caso--destaque .caso__nome { font-size: 18px; margin-bottom: 8px; }
+  .grade-projetos .casos__palco .caso--destaque .caso__desc { font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
+  .grade-projetos .caso__ficha { gap: 8px 32px; margin-bottom: 0; }
+  .grade-projetos .caso__ficha dt { font-size: 12.5px; }
+  .grade-projetos .caso__ficha dd { font-size: 13.5px; }
+  .grade-projetos .caso__abrir { margin-top: 18px; font-size: 14px; }
+  .grade-projetos .casos__setas { right: 20px; bottom: 20px; }
+}

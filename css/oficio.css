@@ -9,9 +9,11 @@
 .oficio__item { background: #000; color: #fff; border-radius: 16px; transition: background .3s; }
 .oficio__item + .oficio__item { margin-top: 12px; }
 .oficio__item[open] { background: #000; }
-.oficio__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; font-weight: 700; cursor: pointer; list-style: none; }
+.oficio__item summary { display: flex; align-items: center; gap: 12px; padding: 14px 22px; font-weight: 700; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.oficio__icone { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: #fff; }
+.oficio__icone svg { width: 18px; height: 18px; }
 .oficio__item summary::-webkit-details-marker { display: none; }
-.oficio__item summary::after { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--destaque); border-bottom: 2px solid var(--destaque); transform: rotate(-45deg); transition: transform .3s; }
+.oficio__item summary::after { content: ''; flex: none; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--destaque); border-bottom: 2px solid var(--destaque); transform: rotate(-45deg); transition: transform .3s; }
 .oficio__item[open] summary::after { transform: rotate(45deg); }
 .oficio__item summary:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 2px; border-radius: 16px; }
 .oficio__item p { padding: 0 22px 18px; margin-top: -6px; font-size: 15px; line-height: 1.6; color: #e4e4e6; }

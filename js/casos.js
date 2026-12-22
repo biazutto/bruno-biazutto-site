@@ -165,6 +165,7 @@
     Object.assign(slide.style, { transition: troca ? '' : 'translate .25s, opacity .25s', translate: '', opacity: '' });
     if (!troca) return;
     vai(atual + (dx < 0 ? 1 : -1));
+    mostraCapa();
     const novo = slides[atual], lado = dx < 0 ? 'vem-direita' : 'vem-esquerda';
     novo.classList.add(lado);
     novo.addEventListener('animationend', () => novo.classList.remove(lado), { once: true });
@@ -173,6 +174,18 @@
   palco.addEventListener('pointercancel', largou);
   // arrastar começando em cima do botão não deve abrir o case
   palco.addEventListener('click', (e) => { if (engoleToque) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  /* ---------- celular: depois de a pessoa trocar de projeto, a leitura recomeça pela capa ---------- */
+  function mostraCapa() {
+    if (!window.matchMedia('(max-width: 900px)').matches) return;
+    const capa = slides[atual].querySelector('.caso__visual');
+    if (!capa) return;
+    const FOLGA = 82; // altura do menu fixo mais um respiro
+    // mede pelo palco, que não se mexe com a animação de entrada do card
+    const topo = palco.getBoundingClientRect().top;
+    if (topo >= FOLGA - 2 && topo + capa.offsetHeight <= window.innerHeight) return; // a capa já está inteira na tela
+    window.scrollTo({ top: window.scrollY + topo - FOLGA, behavior: reduz.matches ? 'auto' : 'smooth' });
+  }
 
   /* ---------- trocar de projeto ---------- */
   function vai(i, { manterCase = false } = {}) {
@@ -200,8 +213,8 @@
   slides.forEach((slide, i) => {
     const ant = slide.querySelector('.casos__seta--ant');
     const prox = slide.querySelector('.casos__seta--prox');
-    if (ant) ant.addEventListener('click', () => { marcaUso(); vai(atual - 1); });
-    if (prox) prox.addEventListener('click', () => { marcaUso(); vai(atual + 1); });
+    if (ant) ant.addEventListener('click', () => { marcaUso(); vai(atual - 1); mostraCapa(); });
+    if (prox) prox.addEventListener('click', () => { marcaUso(); vai(atual + 1); mostraCapa(); });
     const botao = slide.querySelector('.caso__abrir');
     if (botao) {
       botao.addEventListener('click', () => {
@@ -219,7 +232,7 @@
       });
     }
   });
-  minis.forEach((m, i) => m.addEventListener('click', () => { marcaUso(); vai(i); }));
+  minis.forEach((m, i) => m.addEventListener('click', () => { marcaUso(); vai(i); mostraCapa(); }));
   pontos.addEventListener('click', marcaUso);
   raiz.addEventListener('click', marcaUso);
 
