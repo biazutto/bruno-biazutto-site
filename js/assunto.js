@@ -16,6 +16,10 @@
   form.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lista.hidden) { abre(false); gatilho.focus(); } });
   const escreve = () => { rotulo.textContent = escolhidos().join(', ') || 'Selecione o assunto'; };
   form.addEventListener('change', () => { aviso.textContent = ''; escreve(); });
+  // quem chega por um botão com ?assunto= já encontra a opção marcada
+  const pedido = new URLSearchParams(location.search).get('assunto');
+  form.querySelectorAll('input[name="assunto"]').forEach((i) => { if (i.value === pedido) i.checked = true; });
+  escreve();
   // ao voltar para a página, o navegador pode trazer as marcações de antes
   window.addEventListener('pageshow', escreve);
   document.addEventListener('idioma', escreve);
